@@ -340,8 +340,8 @@
     </div>
     <div class="video-wrap">
       <div class="video-frame">
-        <video poster="assets/poster-hook.png" src="assets/decision-debrief-coming-soon.mp4" playsinline preload="none"></video>
-        <div class="play" aria-label="Play video"></div>
+        <video id="ddvid" poster="assets/poster-hook.png" src="assets/decision-debrief-coming-soon.mp4" playsinline preload="metadata"></video>
+        <button class="play" id="ddplay" aria-label="Play video" style="cursor:pointer"></button>
         <div class="video-len">0:33</div>
       </div>
     </div>
@@ -481,5 +481,11 @@
     </div>
   </div>
 </footer>
+<script>
+(function(){var v=document.getElementById('ddvid'),b=document.getElementById('ddplay'),l=document.querySelector('.video-len');
+if(!v||!b)return;
+b.addEventListener('click',function(){v.controls=true;b.style.display='none';if(l)l.style.display='none';v.play();});
+v.addEventListener('ended',function(){v.controls=false;b.style.display='';if(l)l.style.display='';v.load();});})();
+</script>
 </body>
 </html>
