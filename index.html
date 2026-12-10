@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Debrief | Coming Soon</title>
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root {
+    --bg: #0a1322;
+    --bg-deep: #060c17;
+    --card: #111d30;
+    --card-2: #14243a;
+    --line: rgba(127,178,255,.16);
+    --line-strong: rgba(127,178,255,.30);
+    --text: #f3f6fa;
+    --muted: #aebdd0;
+    --blue: #5b9dff;
+    --blue-soft: #9cc3ff;
+    --gold: #e2b24a;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(127,178,255,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,178,255,.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow {
+    position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+    width: 900px; height: 700px;
+    background: radial-gradient(closest-side, rgba(60,120,230,.28), rgba(60,120,230,0));
+    pointer-events: none; z-index: 0;
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+  section { position: relative; z-index: 1; }
+
+  /* type */
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; letter-spacing: .01em; text-transform: uppercase; }
+  h1 { font-size: 35px; line-height: .95; white-space: nowrap; }
+  h2 { font-size: 40px; line-height: 1; }
+  h3 { font-size: 26px; line-height: 1.05; }
+  p { margin: 0; }
+  .lede { color: var(--muted); font-size: 17px; line-height: 1.5; }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--display); font-weight: 700; text-transform: uppercase;
+    letter-spacing: .16em; font-size: 15px; color: var(--blue-soft);
+  }
+  .kicker::before { content: ""; width: 26px; height: 2px; background: var(--gold); }
+  .kicker.center::after { content: ""; width: 26px; height: 2px; background: var(--gold); }
+  .gold-rule { width: 56px; height: 2px; background: var(--gold); margin: 18px auto 0; }
+  .accent { color: var(--blue); }
+
+  /* nav */
+  header.nav { position: relative; z-index: 2; }
+  header.nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 6px; }
+  .nav-brand { display: flex; align-items: center; gap: 10px; }
+  .nav-brand img { height: 44px; width: auto; display: none; }
+
+  header.nav { display: none; }
+  .nav-links { display: none; gap: 28px; font-size: 15px; }
+  .nav-links a { color: var(--muted); text-decoration: none; }
+
+  /* hero */
+  .hero { padding: 18px 0 36px; text-align: center; }
+  .hero .logo { width: 150px; height: auto; display: block; margin: 0 auto 14px; }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+    font-size: 15px; color: var(--blue-soft);
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: rgba(91,157,255,.07);
+  }
+  .tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  .hero h1 { margin: 18px auto 0; }
+  .hero .lede { margin: 16px auto 0; max-width: 34ch; font-size: 17px; }
+  .signup { display: flex; flex-direction: row; gap: 8px; margin: 18px auto 0; max-width: 440px; }
+  .signup input { flex: 1; min-width: 0; }
+  .signup input {
+    font-family: var(--body); font-size: 16px; color: var(--text);
+    background: rgba(255,255,255,.04); border: 1px solid var(--line-strong);
+    border-radius: 12px; padding: 15px 16px; outline: none;
+  }
+  .signup input::placeholder { color: #7f92ab; }
+  .btn {
+    font-family: var(--body); font-weight: 600; font-size: 16px; color: #fff;
+    background: linear-gradient(180deg, #5b9dff, #2f74e6);
+    border: 0; border-radius: 12px; padding: 15px 22px; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(47,116,230,.35), inset 0 1px 0 rgba(255,255,255,.25);
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn.ghost { background: transparent; border: 1px solid var(--line-strong); box-shadow: none; color: var(--text); }
+  .fine { margin-top: 12px; font-size: 13px; color: #8ea0b8; }
+
+  /* phone frames */
+  .phone {
+    position: relative;
+    border-radius: 40px;
+    padding: 9px;
+    background: linear-gradient(160deg, #2b3c55, #0c1524 45%, #1d2c42);
+    box-shadow: 0 0 0 1px rgba(127,178,255,.25), 0 30px 60px rgba(0,0,0,.55), 0 0 80px rgba(60,120,230,.18);
+  }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 32px; }
+  .hero-phones { position: relative; margin: 26px auto 0; width: 226px; }
+  .hero-phones .back {
+    position: absolute; width: 210px; top: 46px; right: -44px; transform: rotate(7deg);
+    opacity: .55; filter: saturate(.8);
+  }
+  .hero-phones .front { position: relative; z-index: 2; }
+  .hero-phones::after {
+    content: ""; position: absolute; left: -80px; right: -80px; bottom: -2px; height: 190px; z-index: 3;
+    background: linear-gradient(180deg, rgba(10,19,34,0) 0%, rgba(10,19,34,.85) 55%, #0a1322 100%);
+    pointer-events: none;
+  }
+
+  /* sections generic */
+  .sec { padding: 52px 0; }
+  .sec-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+  .sec-head h2 { margin-top: 14px; }
+  .sec-head .lede { margin-top: 14px; }
+  .alt { background: linear-gradient(180deg, rgba(6,12,23,.0), rgba(6,12,23,.55) 20%, rgba(6,12,23,.55) 80%, rgba(6,12,23,0)); }
+
+  /* how it works */
+  .steps { display: grid; gap: 14px; }
+  .step {
+    display: flex; gap: 18px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+  }
+  .step .num {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--display); font-weight: 700; font-size: 26px; color: #fff;
+    background: rgba(91,157,255,.14); border: 1px solid var(--line-strong);
+  }
+  .step p { color: var(--muted); margin-top: 6px; font-size: 15px; line-height: 1.45; }
+
+  /* video */
+  .video-wrap { display: flex; justify-content: center; }
+  .video-frame { width: 280px; border-radius: 26px; overflow: hidden; position: relative;
+    box-shadow: 0 0 0 1px rgba(127,178,255,.25), 0 30px 60px rgba(0,0,0,.55), 0 0 90px rgba(60,120,230,.2); }
+  .video-frame video { display: block; width: 100%; height: auto; }
+  .play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 78px; height: 78px; border-radius: 50%;
+    background: rgba(10,19,34,.62); border: 2px solid rgba(255,255,255,.85);
+    backdrop-filter: blur(4px);
+    display: grid; place-items: center;
+  }
+  .play::after { content: ""; margin-left: 6px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #fff; }
+  .video-len { position: absolute; right: 12px; bottom: 12px; font-size: 12px; font-weight: 600;
+    background: rgba(6,12,23,.75); padding: 4px 8px; border-radius: 6px; color: #fff; }
+
+  /* features */
+  .feature-list { display: grid; gap: 40px; }
+  .feature { display: grid; grid-template-columns: 1fr 142px; gap: 18px; align-items: center; }
+  .feature.flip { grid-template-columns: 142px 1fr; }
+  .feature.flip .shot { order: -1; }
+  .feature .txt { text-align: left; }
+  .feature h3 { font-size: 30px; margin-top: 10px; }
+  .feature p { color: var(--muted); font-size: 16px; line-height: 1.5; margin-top: 12px; max-width: 38ch; }
+  .feature .phone { width: 142px; margin: 0 auto; border-radius: 26px; padding: 6px; }
+  .feature .phone img { border-radius: 21px; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px; }
+  .mini {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px 18px;
+  }
+  .mini .thumb { height: 220px; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 14px; position: relative; }
+  .mini .thumb img { display: block; width: 100%; height: auto; }
+  .mini .thumb::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: linear-gradient(180deg, rgba(17,29,48,0), rgba(17,29,48,1)); }
+  .mini h3 { font-size: 23px; }
+  .tool .covers b { color: var(--text); font-weight: 600; }
+  .mini .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(91,157,255,.12); border: 1px solid var(--line); margin-bottom: 14px; }
+  .mini .ico svg { width: 22px; height: 22px; stroke: var(--blue-soft); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mini p { color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 8px; }
+
+  .desktop-only { display: none; }
+  .shot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .shot-row figure { margin: 0; text-align: center; }
+  .shot-row figcaption { margin-top: 12px; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 17px; color: var(--text); }
+
+  /* coming soon features */
+  .soon { margin-top: 64px; }
+  .soon-head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+  .soon-head h2 { font-size: 32px; white-space: nowrap; }
+  .soon-head .line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(226,178,74,.7), rgba(226,178,74,0)); }
+  .soon-grid { display: grid; gap: 14px; }
+  .soon-card { position: relative; background: linear-gradient(160deg, #14243a, #0f1a2b); border: 1px dashed rgba(226,178,74,.45); border-radius: 18px; padding: 20px; }
+  .soon-card .lbl { font-family: var(--display); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: 13px; color: var(--gold); }
+  .soon-card h3 { margin-top: 8px; }
+  .soon-card p { color: var(--muted); font-size: 15px; line-height: 1.45; margin-top: 8px; }
+
+  /* tools */
+  .tools { display: grid; gap: 16px; }
+  .tool { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; position: relative; overflow: hidden; }
+  .tool::after { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(91,157,255,.18), rgba(91,157,255,0)); }
+  .tool .free { font-family: var(--display); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: 13px; color: var(--blue-soft); }
+  .tool h3 { margin-top: 8px; font-size: 30px; }
+  .tool p { color: var(--muted); font-size: 16px; line-height: 1.5; margin-top: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chips span { font-size: 13px; color: #d6e2f2; border: 1px solid var(--line-strong); border-radius: 8px; padding: 5px 10px; background: rgba(91,157,255,.06); }
+
+  /* offices */
+  .office {
+    border: 1px solid var(--line-strong); border-radius: 26px; padding: 32px 24px; text-align: center;
+    background: radial-gradient(120% 120% at 50% 0%, rgba(60,120,230,.22), rgba(17,29,48,1) 60%);
+  }
+  .office h2 { margin-top: 14px; }
+  .office .lede { margin: 14px auto 0; max-width: 44ch; }
+  .office .btn { margin-top: 24px; }
+  .office-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 22px; color: #d6e2f2; font-size: 15px; }
+  .office-points span { display: inline-flex; align-items: center; gap: 8px; }
+  .office-points span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  /* footer */
+  footer { padding: 48px 0 40px; text-align: center; border-top: 1px solid var(--line); }
+  footer img { width: 170px; }
+
+  .foot-links { display: flex; justify-content: center; gap: 26px; margin-top: 18px; }
+  .foot-links a { color: var(--text); text-decoration: none; font-size: 15px; }
+  .disc { margin-top: 26px; color: #8ea0b8; font-size: 13px; line-height: 1.6; }
+  .disc strong { color: #b9c7d9; font-weight: 500; }
+
+  /* desktop */
+  @media (min-width: 900px) {
+    .hero-phones::after { display: none; }
+    .wrap { padding: 0 40px; }
+    h1 { font-size: 84px; }
+    h2 { font-size: 56px; }
+    .nav-links { display: flex; }
+    .nav-brand img { height: 54px; display: block; }
+    header.nav { display: block; }
+    .hero { padding: 30px 0 90px; text-align: left; }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .hero .logo { display: none; }
+    .hero h1 { margin: 22px 0 0; font-size: 74px; }
+    .hero .lede { margin: 22px 0 0; font-size: 21px; max-width: 30ch; }
+    .signup { flex-direction: row; margin: 32px 0 0; max-width: 500px; }
+    .signup input { flex: 1; }
+    .hero-phones { margin: 0 auto; width: 320px; }
+    .hero-phones .back { width: 250px; right: -70px; }
+    .hero-phones .back { display: none; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step { flex-direction: column; padding: 28px; }
+    .feature { grid-template-columns: 1fr 1fr; gap: 60px; }
+    .feature.flip { grid-template-columns: 1fr 1fr; }
+    .feature.flip .shot { order: 0; }
+    .feature.flip .txt { order: 2; }
+    .feature.flip .shot { order: 1; }
+    .feature .phone { width: 300px; border-radius: 40px; padding: 9px; }
+    .feature .phone img { border-radius: 32px; }
+    .feature h3 { font-size: 44px; }
+    .feature p { font-size: 18px; }
+    .mini-grid { grid-template-columns: repeat(4, 1fr); }
+    .desktop-only { display: block; }
+    .shot-row { grid-template-columns: repeat(3, 1fr); max-width: 900px; margin-left: auto; margin-right: auto; }
+    .soon-grid { grid-template-columns: repeat(3, 1fr); }
+    .tools { grid-template-columns: 1fr 1fr; gap: 22px; }
+    .tool { padding: 34px; }
+    .office { padding: 60px 40px; }
+    .video-frame { width: 340px; }
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-brand"><img src="assets/logo.png" alt="Decision Debrief"></div>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#tools">Free tools</a>
+      <a href="#offices">For offices</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <img class="logo" src="assets/logo.png" alt="Decision Debrief eagle logo">
+      <span class="tag"><span class="dot"></span>Coming Soon to iPhone &amp; Android</span>
+      <h1>Your VA decision letter,<br><span class="accent">finally in plain English.</span></h1>
+      <p class="lede">Upload your letter and see what was granted, what was denied, and why, in everyday words.</p>
+      <form class="signup" onsubmit="return false">
+        <input type="email" placeholder="Enter your email" aria-label="Email">
+        <button class="btn" type="button">Notify me</button>
+      </form>
+      <p class="fine">Be the first to know when it launches.</p>
+    </div>
+    <div class="hero-phones">
+      <div class="phone back"><img src="assets/03-appeal-deadline-countdown.png" alt=""></div>
+      <div class="phone front"><img src="assets/01-results-where-features-live.png" alt="Decision Debrief results screen for sample veteran James R. Hale"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. HOW IT WORKS -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker center">How it works</span>
+      <h2>Three simple steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><h3>Upload your letter</h3><p>Snap a photo or add the PDF of your VA decision letter.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Get a plain-English breakdown</h3><p>Each issue explained in everyday words, with the letter's exact wording beside it.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>Know your next steps</h3><p>See your appeal deadline and the review options the VA offers.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. COMMERCIAL -->
+<section class="sec alt" id="video">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker center">Watch</span>
+      <h2>See Decision Debrief in action</h2>
+    </div>
+    <div class="video-wrap">
+      <div class="video-frame">
+        <video poster="assets/poster-hook.png" src="assets/decision-debrief-coming-soon.mp4" playsinline preload="none"></video>
+        <div class="play" aria-label="Play video"></div>
+        <div class="video-len">0:33</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FEATURES -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker center">Features</span>
+      <h2>Everything about your letter, made clear</h2>
+    </div>
+
+    <div class="feature-list">
+      <div class="feature">
+        <div class="txt">
+          <span class="kicker">Plain English</span>
+          <h3>Plain-English breakdown</h3>
+          <p>Every issue in your letter, explained simply, with the letter's exact wording right beside it.</p>
+        </div>
+        <div class="shot"><div class="phone"><img src="assets/02-results-issues-list.png" alt="Issues in your letter list"></div></div>
+      </div>
+      <div class="feature flip">
+        <div class="txt">
+          <span class="kicker">Never miss a date</span>
+          <h3>Appeal deadline tracker</h3>
+          <p>A clear countdown to your deadline, with reminders you can turn on.</p>
+        </div>
+        <div class="shot"><div class="phone"><img src="assets/03-appeal-deadline-countdown.png" alt="Appeal deadline countdown"></div></div>
+      </div>
+      <div class="feature">
+        <div class="txt">
+          <span class="kicker">Your options</span>
+          <h3>Review options explained</h3>
+          <p>Supplemental Claim, Higher-Level Review and Board Appeal, each explained in plain words.</p>
+        </div>
+        <div class="shot"><div class="phone"><img src="assets/05-review-options-explained.png" alt="Review options explained"></div></div>
+      </div>
+    </div>
+
+    <div class="mini-grid">
+      <div class="mini">
+        <div class="thumb"><img src="assets/07-what-was-missing-sleep-apnea.png" alt="What was missing screen"></div>
+        <h3>What the VA said was missing</h3>
+        <p>A simple checklist, taken from the letter's own words.</p>
+      </div>
+      <div class="mini">
+        <div class="thumb"><img src="assets/10-rating-calculator-what-if.png" alt="Rating calculator what if screen"></div>
+        <h3>Rating calculator with "what if"</h3>
+        <p>See how your ratings combine, and try a "what if."</p>
+      </div>
+      <div class="mini">
+        <div class="thumb"><img src="assets/12-summary-pdf-one-page-viewer.png" alt="One-page summary PDF"></div>
+        <h3>One-page summary PDF</h3>
+        <p>One clean page to print or share.</p>
+      </div>
+      <div class="mini">
+        <div class="thumb"><img src="assets/13-letter-history-letters.png" alt="Letter history screen"></div>
+        <h3>Letter history</h3>
+        <p>Every saved letter, side by side, so you can see how things changed.</p>
+      </div>
+    </div>
+
+    <!-- coming soon features -->
+    <div class="soon">
+      <div class="soon-head"><h2>Coming soon</h2><div class="line"></div></div>
+      <div class="soon-grid">
+        <div class="soon-card">
+          <div class="lbl">On the way</div>
+          <h3>Know Your Benefits</h3>
+          <p>See the extra benefits your rating may make you eligible for.</p>
+        </div>
+        <div class="soon-card">
+          <div class="lbl">On the way</div>
+          <h3>Possible errors worth a closer look</h3>
+          <p>Spots in your letter that may deserve a second look, with the exact wording beside each one.</p>
+        </div>
+        <div class="soon-card">
+          <div class="lbl">On the way</div>
+          <h3>C&amp;P exam interpreter</h3>
+          <p>Your C&amp;P exam report explained in plain language, before the decision arrives.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FREE TOOLS -->
+<section class="sec alt" id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker center">Free tools</span>
+      <h2>Helpful tools, free for everyone</h2>
+    </div>
+    <div class="tools">
+      <div class="tool">
+        <div class="free">Free</div>
+        <h3>C&amp;P exam prep</h3>
+        <p>Pick your condition and see what the examiner checks, like the range of motion tests for a knee.</p>
+      </div>
+      <div class="tool">
+        <div class="free">Free</div>
+        <h3>Presumptive condition checker</h3>
+        <p>See which conditions are presumed to be connected to service.</p>
+        <p class="covers">Covers the <b>PACT Act</b>, <b>Agent Orange</b>, <b>Camp Lejeune</b> and <b>Gulf War</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FOR OFFICES -->
+<section class="sec" id="offices">
+  <div class="wrap">
+    <div class="office">
+      <span class="kicker center">For offices</span>
+      <h2>Explain every client's letter, together</h2>
+      <p class="lede">For accredited agents, attorneys and VSO offices. Letter packs and monthly plans for your whole team.</p>
+      <a class="btn" href="support.html">Contact us</a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FOOTER -->
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.png" alt="Decision Debrief">
+    <div class="foot-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+      <a href="delete-account.html">Delete account</a>
+    </div>
+    <div class="disc">
+      <strong>Built with input from a VA-accredited claims agent.</strong><br>
+      General information only, not representation or legal advice.<br>
+      Not affiliated with or endorsed by the VA.
+    </div>
+  </div>
+</footer>
+</body>
+</html>
