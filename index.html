@@ -243,6 +243,29 @@
   .office-points span { display: inline-flex; align-items: center; gap: 8px; }
   .office-points span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 
+
+  /* faq */
+  .faq-list { max-width: 780px; margin: 36px auto 0; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 0; overflow: hidden; transition: border-color .15s ease;
+  }
+  .faq-item[open] { border-color: var(--line-strong); background: var(--card-2); }
+  .faq-item summary {
+    list-style: none; cursor: pointer; padding: 18px 20px;
+    font-weight: 600; font-size: 16px; color: var(--text);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+"; font-family: var(--display); font-size: 24px; line-height: 1;
+    color: var(--gold); flex-shrink: 0;
+  }
+  .faq-item[open] summary::after { content: "\2212"; }
+  .faq-item p {
+    padding: 0 20px 18px; color: var(--muted); font-size: 15px; line-height: 1.6;
+  }
+
   /* footer */
   footer { padding: 48px 0 40px; text-align: center; border-top: 1px solid var(--line); }
   footer img { width: 170px; }
@@ -304,6 +327,7 @@
       <a href="#features">Features</a>
       <a href="#tools">Free tools</a>
       <a href="#offices">For offices</a>
+      <a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
@@ -478,7 +502,43 @@
       <span class="kicker center">For offices &middot; Coming soon</span>
       <h2>Explain every client's letter, together</h2>
       <p class="lede">For accredited agents, attorneys and VSO offices. Letter packs and monthly plans for your whole team are coming soon. Join the early list and we&rsquo;ll let you know when they&rsquo;re ready.</p>
-      <a class="btn" href="mailto:brian@veteran-advocacy-group.com?subject=Decision%20Debrief%20office%20plans%20early%20list&amp;body=Office%20name%3A%0AOffice%20size%3A%0ALetters%20per%20month%20(approx.)%3A">Join the early list</a>
+      <a class="btn" href="mailto:app@decision-debrief.com?subject=Decision%20Debrief%20office%20plans%20early%20list&amp;body=Office%20name%3A%0AOffice%20size%3A%0ALetters%20per%20month%20(approx.)%3A">Join the early list</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6B. FAQ -->
+<section class="sec alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker center">Questions</span>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>How much does Decision Debrief cost?</summary>
+        <p>Decision Debrief is pay-per-letter with no monthly subscription. You only pay when you have a VA decision letter you want analyzed, right through the App Store or Google Play. Free tools like the C&amp;P exam prep guide and presumptive condition checker will be free for everyone.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What kinds of VA letters does it work with?</summary>
+        <p>At launch, Decision Debrief breaks down VA disability rating decision letters. Support for DIC &amp; survivor benefits letters and Chapter 35 (Survivors&rsquo; and Dependents&rsquo; Educational Assistance) letters is on the way, including plain-English guidance on how to use Chapter 35 benefits if they&rsquo;re granted.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is this legal advice or connected to the VA?</summary>
+        <p>No. Decision Debrief is built with input from a VA-accredited claims agent to explain VA letters in everyday words. It provides general information only, not representation or legal advice, and is not affiliated with or endorsed by the VA.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How is my letter handled and kept private?</summary>
+        <p>Your data is encrypted in transit, and encrypted at rest on our servers. You can delete your account and your data anytime, and we never sell your information.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I get my letter into the app?</summary>
+        <p>Upload a PDF directly from VA.gov or snap clear photos of the pages with your phone camera. Decision Debrief reads each issue, shows what was granted or denied, and places the letter&rsquo;s exact wording beside the plain-English explanation.</p>
+      </details>
+      <details class="faq-item">
+        <summary>When is it available, and on which phones?</summary>
+        <p>Decision Debrief is coming soon to both iPhone (App Store) and Android (Google Play). Enter your email above to get notified the day it goes live.</p>
+      </details>
     </div>
   </div>
 </section>
