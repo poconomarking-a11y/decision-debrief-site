@@ -116,6 +116,9 @@
   }
   .btn.ghost { background: transparent; border: 1px solid var(--line-strong); box-shadow: none; color: var(--text); }
   .fine { margin-top: 12px; font-size: 13px; color: #8ea0b8; }
+  .fine.ok { color: #7fd8a8; font-size: 15px; }
+  .fine.err { color: #ffb4a8; font-size: 15px; }
+  .signup .btn:disabled { opacity: .65; cursor: default; }
 
   /* phone frames */
   .phone {
@@ -313,11 +316,11 @@
       <span class="tag"><span class="dot"></span>Coming Soon to iPhone &amp; Android</span>
       <h1>Your VA decision letter,<br><span class="accent">finally in plain English.</span></h1>
       <p class="lede">Upload your letter and see what was granted, what was denied, and why, in everyday words.</p>
-      <form class="signup" onsubmit="return false">
-        <input type="email" placeholder="Enter your email" aria-label="Email">
-        <button class="btn" type="button">Notify me</button>
+      <form class="signup" id="notify-form" novalidate>
+        <input type="email" id="notify-email" name="email" placeholder="Enter your email" aria-label="Email" autocomplete="email" required>
+        <button class="btn" type="submit">Notify me</button>
       </form>
-      <p class="fine">Be the first to know when it launches.</p>
+      <p class="fine" id="notify-status" role="status" aria-live="polite">Be the first to know when it launches.</p>
     </div>
     <div class="hero-phones">
       <div class="phone back"><img src="assets/03-appeal-deadline-countdown.png" alt=""></div>
@@ -501,6 +504,43 @@
 if(!v||!b)return;
 b.addEventListener('click',function(){v.controls=true;b.style.display='none';if(l)l.style.display='none';v.play();});
 v.addEventListener('ended',function(){v.controls=false;b.style.display='';if(l)l.style.display='';v.load();});})();
+</script>
+<script>
+/* Notify me: save email to the Decision Debrief waitlist (public anon key only). */
+(function(){
+  var form=document.getElementById('notify-form');
+  var input=document.getElementById('notify-email');
+  var status=document.getElementById('notify-status');
+  if(!form||!input||!status)return;
+  var btn=form.querySelector('button[type="submit"]');
+  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVibXVwbHFlZ3Z1dXpnaWdxZXFxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkwNzYyMTUsImV4cCI6MjEwNDY1MjIxNX0.sUrz1MSfj3owPjXoxk8LXt3nN1gmHf-QQu4mqOpWX3s';
+  function show(msg,cls){status.textContent=msg;status.className='fine'+(cls?' '+cls:'');}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=(input.value||'').trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254){
+      show('Please enter a valid email address.','err');input.focus();return;
+    }
+    btn.disabled=true;
+    show('Saving your email…');
+    fetch('https://ebmuplqegvuuzgigqeqq.supabase.co/rest/v1/waitlist',{
+      method:'POST',
+      headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({email:email,source:'website'})
+    }).then(function(r){
+      if(r.status===200||r.status===201||r.status===204){
+        input.value='';
+        show("You're on the list! We'll email you when Decision Debrief launches.",'ok');
+      }else if(r.status===409){
+        show("You're already on the list! We'll email you as soon as it launches.",'ok');
+      }else{
+        show('Something went wrong — please try again in a moment.','err');
+      }
+    }).catch(function(){
+      show('Something went wrong — please try again in a moment.','err');
+    }).then(function(){btn.disabled=false;});
+  });
+})();
 </script>
 </body>
 </html>
