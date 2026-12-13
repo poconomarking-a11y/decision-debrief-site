@@ -239,6 +239,9 @@
   .tool .free { font-family: var(--display); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: 13px; color: var(--blue-soft); }
   .tool h3 { margin-top: 8px; font-size: 30px; }
   .tool p { color: var(--muted); font-size: 16px; line-height: 1.5; margin-top: 10px; }
+  .tool-link { display: block; text-decoration: none; color: inherit; }
+  .tool-link:hover { border-color: var(--line-strong); }
+  .tool-link h3::after { content: " \2192"; color: var(--blue-soft); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .chips span { font-size: 13px; color: #d6e2f2; border: 1px solid var(--line-strong); border-radius: 8px; padding: 5px 10px; background: rgba(91,157,255,.06); }
 
@@ -498,20 +501,57 @@
     <div class="sec-head">
       <span class="kicker center">Free tools</span>
       <h2>Helpful tools, free for everyone</h2>
+      <p class="lede">No account and no purchase. Use them here or in the app.</p>
     </div>
     <div class="tools">
-      <div class="tool">
+      <a class="tool tool-link" href="tools/symptom-logs.html">
+        <div class="free">Free</div>
+        <h3>Symptom logs</h3>
+        <p>15 printable logs for migraines, PTSD, sleep apnea, GERD and more. Free PDF downloads.</p>
+      </a>
+      <a class="tool tool-link" href="tools/va-forms.html">
+        <div class="free">Free</div>
+        <h3>Common VA forms</h3>
+        <p>Supplemental Claim, Higher-Level Review, Board Appeal, buddy statement and more, from VA.gov.</p>
+      </a>
+      <a class="tool tool-link" href="tools/tdiu-checker.html">
+        <div class="free">Free</div>
+        <h3>TDIU checker</h3>
+        <p>See whether your ratings meet the 60% and 70% schedular lines.</p>
+      </a>
+      <a class="tool tool-link" href="tools/statement-builder.html">
+        <div class="free">Free</div>
+        <h3>Statement builder</h3>
+        <p>Draft a 21-4138 personal statement or a 21-10210 buddy statement.</p>
+      </a>
+      <a class="tool tool-link" href="tools/c-and-p-exam-prep.html">
         <div class="free">Free</div>
         <h3>C&amp;P exam prep</h3>
         <p>Pick your condition and see what the examiner checks, like the range of motion tests for a knee.</p>
-      </div>
-      <div class="tool">
+      </a>
+      <a class="tool tool-link" href="tools/secondary-conditions.html">
         <div class="free">Free</div>
+        <h3>Secondary condition explorer</h3>
+        <p>Conditions veterans often see discussed together.</p>
+      </a>
+      <a class="tool tool-link" href="tools/smc-dependent-rates.html">
+        <div class="free">Free</div>
+        <h3>SMC and dependent pay</h3>
+        <p>2027 VA.gov rates with dependents, plus SMC levels.</p>
+      </a>
+      <a class="tool tool-link" href="tools/appeal-deadline.html">
+        <div class="free">Free</div>
+        <h3>Appeal deadline calculator</h3>
+        <p>Count the one-year review window and see reminder dates.</p>
+      </a>
+      <div class="tool">
+        <div class="free">Free in the app</div>
         <h3>Presumptive condition checker</h3>
         <p>See which conditions are presumed to be connected to service.</p>
         <p class="covers">Covers the <b>PACT Act</b>, <b>Agent Orange</b>, <b>Camp Lejeune</b> and <b>Gulf War</b>.</p>
       </div>
     </div>
+    <div style="text-align:center;margin-top:28px"><a class="btn ghost" href="tools/">See all free tools</a></div>
   </div>
 </section>
 
