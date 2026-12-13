@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6844838412">
 <meta name="theme-color" content="#0a1322">
 <meta property="og:title" content="Decision Debrief">
 <meta property="og:description" content="Understand your VA decision letter in plain English.">
 <meta property="og:image" content="https://decision-debrief.com/assets/og-image.png">
 <meta property="og:url" content="https://decision-debrief.com/">
 <meta name="twitter:card" content="summary_large_image">
-<title>Decision Debrief | Coming Soon</title>
+<title>Decision Debrief</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,14 +100,28 @@
   .tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
   .hero h1 { margin: 18px auto 0; }
   .hero .lede { margin: 16px auto 0; max-width: 34ch; font-size: 17px; }
-  .signup { display: flex; flex-direction: row; gap: 8px; margin: 18px auto 0; max-width: 440px; }
-  .signup input { flex: 1; min-width: 0; }
-  .signup input {
-    font-family: var(--body); font-size: 16px; color: var(--text);
-    background: rgba(255,255,255,.04); border: 1px solid var(--line-strong);
-    border-radius: 12px; padding: 15px 16px; outline: none;
+  /* Store row. .store-google is the only Google Play spot.
+     While review is open it stays a label (.is-soon), not a link.
+     When the listing is live, drop .is-soon and the .is-soon rules,
+     and replace that element with:
+     <a class="store-google" href="PLAY_LISTING_URL"><img alt="Get it on Google Play" src="assets/get-it-on-google-play.svg"></a> */
+  .store-badges {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 12px 16px; margin: 20px auto 0; max-width: 440px;
   }
-  .signup input::placeholder { color: #7f92ab; }
+  .store-apple { display: inline-flex; line-height: 0; text-decoration: none; }
+  .store-apple img { display: block; height: 40px; width: auto; }
+  .store-google { display: inline-flex; align-items: center; height: 40px; text-decoration: none; }
+  .store-google img { display: block; height: 40px; width: auto; }
+  .store-google.is-soon {
+    gap: 8px; padding: 0 12px 0 10px; border-radius: 8px;
+    background: #243044; color: #8b98a8; border: 1px solid rgba(174,189,208,.28);
+    cursor: default; user-select: none;
+  }
+  .store-google-mark { display: block; flex: 0 0 auto; }
+  .store-google-label { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; text-align: left; }
+  .store-google-kicker { font-size: 10px; font-weight: 600; }
+  .store-google-name { font-size: 14px; font-weight: 600; color: #b7c2ce; }
   .btn {
     font-family: var(--body); font-weight: 600; font-size: 16px; color: #fff;
     background: linear-gradient(180deg, #5b9dff, #2f74e6);
@@ -115,10 +130,6 @@
     text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   }
   .btn.ghost { background: transparent; border: 1px solid var(--line-strong); box-shadow: none; color: var(--text); }
-  .fine { margin-top: 12px; font-size: 13px; color: #8ea0b8; }
-  .fine.ok { color: #7fd8a8; font-size: 15px; }
-  .fine.err { color: #ffb4a8; font-size: 15px; }
-  .signup .btn:disabled { opacity: .65; cursor: default; }
 
   /* phone frames */
   .phone {
@@ -289,8 +300,7 @@
     .hero .logo { display: none; }
     .hero h1 { margin: 22px 0 0; font-size: 74px; }
     .hero .lede { margin: 22px 0 0; font-size: 21px; max-width: 30ch; }
-    .signup { flex-direction: row; margin: 32px 0 0; max-width: 500px; }
-    .signup input { flex: 1; }
+    .store-badges { justify-content: flex-start; margin: 26px 0 0; max-width: none; }
     .hero-phones { margin: 0 auto; width: 320px; }
     .hero-phones .back { width: 250px; right: -70px; }
     .hero-phones .back { display: none; }
@@ -337,14 +347,24 @@
   <div class="wrap">
     <div class="hero-copy">
       <img class="logo" src="assets/logo.png" alt="Decision Debrief eagle logo">
-      <span class="tag"><span class="dot"></span>Coming Soon to iPhone &amp; Android</span>
+      <span class="tag"><span class="dot"></span>Now on the App Store</span>
       <h1>Your VA decision letter,<br><span class="accent">finally in plain English.</span></h1>
       <p class="lede">Upload your letter and see what was granted, what was denied, and why, in everyday words.</p>
-      <form class="signup" id="notify-form" novalidate>
-        <input type="email" id="notify-email" name="email" placeholder="Enter your email" aria-label="Email" autocomplete="email" required>
-        <button class="btn" type="submit">Notify me</button>
-      </form>
-      <p class="fine" id="notify-status" role="status" aria-live="polite">Be the first to know when it launches.</p>
+      <div class="store-badges">
+        <a class="store-apple" href="https://apps.apple.com/us/app/decision-debrief/id6844838412">
+          <img src="assets/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store">
+        </a>
+        <!-- .store-google is the only Google Play spot. Drop is-soon and use a linked official badge when the listing is live. -->
+        <span class="store-google is-soon" role="img" aria-label="Coming soon to Google Play">
+          <svg class="store-google-mark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M4.2 3.4v17.2l15.2-8.6L4.2 3.4z"/>
+          </svg>
+          <span class="store-google-label">
+            <span class="store-google-kicker">Coming soon to</span>
+            <span class="store-google-name">Google Play</span>
+          </span>
+        </span>
+      </div>
     </div>
     <div class="hero-phones">
       <div class="phone back"><img src="assets/03-appeal-deadline-countdown.png" alt=""></div>
@@ -517,7 +537,7 @@
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>How much does Decision Debrief cost?</summary>
-        <p>Decision Debrief is pay-per-letter with no monthly subscription. You only pay when you have a VA decision letter you want analyzed, right through the App Store or Google Play. Free tools like the C&amp;P exam prep guide and presumptive condition checker will be free for everyone.</p>
+        <p>Decision Debrief is pay-per-letter with no monthly subscription. You only pay when you have a VA decision letter you want analyzed, right through the App Store. Google Play is coming soon. Free tools like the C&amp;P exam prep guide and presumptive condition checker will be free for everyone.</p>
       </details>
       <details class="faq-item">
         <summary>What kinds of VA letters does it work with?</summary>
@@ -537,7 +557,7 @@
       </details>
       <details class="faq-item">
         <summary>When is it available, and on which phones?</summary>
-        <p>Decision Debrief is coming soon to both iPhone (App Store) and Android (Google Play). Enter your email above to get notified the day it goes live.</p>
+        <p>Decision Debrief is available now for iPhone on the App Store. Android on Google Play is coming soon.</p>
       </details>
     </div>
   </div>
@@ -564,43 +584,6 @@
 if(!v||!b)return;
 b.addEventListener('click',function(){v.controls=true;b.style.display='none';if(l)l.style.display='none';v.play();});
 v.addEventListener('ended',function(){v.controls=false;b.style.display='';if(l)l.style.display='';v.load();});})();
-</script>
-<script>
-/* Notify me: save email to the Decision Debrief waitlist (public anon key only). */
-(function(){
-  var form=document.getElementById('notify-form');
-  var input=document.getElementById('notify-email');
-  var status=document.getElementById('notify-status');
-  if(!form||!input||!status)return;
-  var btn=form.querySelector('button[type="submit"]');
-  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVibXVwbHFlZ3Z1dXpnaWdxZXFxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkwNzYyMTUsImV4cCI6MjEwNDY1MjIxNX0.sUrz1MSfj3owPjXoxk8LXt3nN1gmHf-QQu4mqOpWX3s';
-  function show(msg,cls){status.textContent=msg;status.className='fine'+(cls?' '+cls:'');}
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var email=(input.value||'').trim().toLowerCase();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254){
-      show('Please enter a valid email address.','err');input.focus();return;
-    }
-    btn.disabled=true;
-    show('Saving your email…');
-    fetch('https://ebmuplqegvuuzgigqeqq.supabase.co/rest/v1/waitlist',{
-      method:'POST',
-      headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
-      body:JSON.stringify({email:email,source:'website'})
-    }).then(function(r){
-      if(r.status===200||r.status===201||r.status===204){
-        input.value='';
-        show("You're on the list! We'll email you when Decision Debrief launches.",'ok');
-      }else if(r.status===409){
-        show("You're already on the list! We'll email you as soon as it launches.",'ok');
-      }else{
-        show('Something went wrong — please try again in a moment.','err');
-      }
-    }).catch(function(){
-      show('Something went wrong — please try again in a moment.','err');
-    }).then(function(){btn.disabled=false;});
-  });
-})();
 </script>
 </body>
 </html>
