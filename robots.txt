@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://decision-debrief.com/sitemap.xml
