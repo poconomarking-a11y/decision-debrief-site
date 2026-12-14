@@ -4,7 +4,11 @@
 .menu-btn .bars span{display:block;height:2px;background:currentColor;border-radius:2px}
 .menu-btn:focus-visible,.site-menu a:focus-visible{outline:2px solid var(--gold,#e2b24a);outline-offset:2px}
 .menu-host{position:relative}
-.site-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:230px;max-width:calc(100vw - 32px);background:#111d30;border:1px solid var(--line-strong,rgba(127,178,255,.30));border-radius:14px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.45);display:flex;flex-direction:column}
+/* Keep the header and its dropdown above the page content. Page sections/main create their own
+   stacking contexts (position:relative; z-index:1), so the header needs a higher one. */
+header.topbar.menu-host,header.nav.menu-host,.top.menu-host{position:relative;z-index:1000;overflow:visible}
+.site-menu{z-index:1001;background-color:#0d1829;opacity:1;isolation:isolate}
+.site-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:230px;max-width:calc(100vw - 32px);background-color:#0d1829;border:1px solid var(--line-strong,rgba(127,178,255,.30));border-radius:14px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.45);display:flex;flex-direction:column}
 .site-menu[hidden]{display:none}
 .site-menu a{display:block;padding:12px 14px;border-radius:10px;color:var(--text,#f3f6fa);text-decoration:none;font-size:16px;font-weight:500}
 .site-menu a:hover,.site-menu a:focus{background:rgba(91,157,255,.12)}

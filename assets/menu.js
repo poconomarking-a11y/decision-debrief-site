@@ -1,5 +1,5 @@
 (function(){
-  var LINKS=[["How it works","/#how",""],["Features","/#features",""],["Free tools","/tools/",""],["For offices","/#offices",""],["How-to videos","/how-to.html","hl"],["FAQ","/#faq",""],["Support","/support.html",""]];
+  var LINKS=[["How it works","/#how",""],["Features","/#features",""],["Free tools","/tools/",""],["For offices","/#offices",""],["How-to videos","/how-to.html","hl"],["Paid features","/how-to.html#part-6",""],["FAQ","/#faq",""],["Support","/support.html",""]];
   function init(){
     var hosts=document.querySelectorAll('[data-menu-host]');
     hosts.forEach(function(host,idx){
