@@ -28,30 +28,40 @@
 .store-google-label{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05;text-align:left}
 .store-google-kicker{font-size:10px;font-weight:600}
 .store-google-name{font-size:14px;font-weight:600;color:#b7c2ce}
-.pf-list{display:grid;gap:16px;margin-top:6px}
-.pf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;scroll-margin-top:12px}
-.pf-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.pf h3{font-size:26px}
-.price{flex:0 0 auto;font-family:var(--display);font-weight:700;font-size:20px;color:var(--gold);border:1px solid rgba(226,178,74,.45);border-radius:999px;padding:3px 12px;background:rgba(226,178,74,.08);white-space:nowrap}
-.pf-sub{margin:6px 0 0!important;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:18px;color:var(--gold)!important}
-.soon-badge{display:inline-block;margin-top:8px;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;line-height:1.2;color:#f0c86a;border:1px solid rgba(226,178,74,.55);border-radius:999px;padding:4px 10px;background:rgba(226,178,74,.10)}
-.price-table .soon-badge{display:block;width:max-content;max-width:100%;margin-top:6px;white-space:normal}
+.soon-badge{display:inline-block;margin-top:8px;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;line-height:1.2;color:#f0c86a;border:1px solid rgba(226,178,74,.55);border-radius:999px;padding:4px 10px;background:rgba(226,178,74,.10);max-width:100%}
 .soon-note{margin-top:14px;padding:12px 14px;border:1px solid rgba(226,178,74,.35);border-radius:12px;background:rgba(226,178,74,.06);color:#d3ddeb;font-size:15px;line-height:1.5}
 .soon-note strong{color:#f0c86a}
+.video-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px}
+/* price list */
+.plist{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px 10px;margin-top:14px}
+.plist h3{font-size:20px;color:var(--blue-soft);margin:14px 2px 4px;letter-spacing:.1em}
+.prow{display:flex;align-items:center;gap:12px;padding:14px 2px;border-top:1px solid var(--line);text-decoration:none;color:var(--text);min-height:56px}
+.prow:first-of-type{border-top:0}
+.prow:hover,.prow:focus-visible{background:rgba(91,157,255,.07)}
+.prow:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+.prow .nm{flex:1 1 auto;min-width:0;font-size:16px;line-height:1.35;font-weight:500;overflow-wrap:anywhere}
+.prow .nm .soon-badge{display:block;width:max-content;max-width:100%;margin-top:6px;white-space:normal}
+.prow .pr{flex:0 0 auto;font-family:var(--display);font-weight:700;font-size:21px;color:var(--gold);white-space:nowrap}
+.prow .chev{flex:0 0 auto;color:var(--blue-soft)}
+.plist-hint{color:var(--muted);font-size:14.5px;margin-top:10px}
+/* cards */
+.group-head{margin-top:6px}
+.cards-list{display:grid;gap:16px;margin-top:14px}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;scroll-margin-top:12px}
+.pf-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pf h3{font-size:26px;min-width:0;overflow-wrap:anywhere}
+.price{flex:0 0 auto;font-family:var(--display);font-weight:700;font-size:20px;color:var(--gold);border:1px solid rgba(226,178,74,.45);border-radius:999px;padding:3px 12px;background:rgba(226,178,74,.08);white-space:nowrap}
+.pf-kind{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--gold)}
 .pf h4{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:15px;color:var(--blue-soft);margin:16px 0 6px}
 .pf p,.pf li{color:var(--muted);font-size:15.5px;line-height:1.55}
 .pf p{margin:0}
 .pf ol{margin:0;padding-left:22px}
 .pf ol li{margin-bottom:5px}
-.price-table{width:100%;border-collapse:collapse;margin-top:6px}
-.price-table td{padding:11px 0;border-bottom:1px solid var(--line);color:#d3ddeb;font-size:15.5px;vertical-align:top}
-.price-table td:last-child{text-align:right;font-weight:600;color:var(--gold);white-space:nowrap;padding-left:14px}
-.price-table tr:last-child td{border-bottom:0}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.jump a{font-size:14px;color:#d6e2f2;border:1px solid var(--line-strong);border-radius:8px;padding:8px 12px;background:rgba(91,157,255,.06);text-decoration:none}
+.pf-sub{margin:6px 0 0!important;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:18px;color:var(--gold)!important}
+.back-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:14.5px;font-weight:600;color:var(--blue-soft);text-decoration:none;border:1px solid var(--line-strong);border-radius:999px;padding:7px 14px}
 .note-box{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin-top:18px;color:var(--muted);font-size:15px;line-height:1.55}
-.video-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px}
-@media (min-width:760px){.pf{padding:26px}}
+#prices{scroll-margin-top:12px}
+@media (min-width:760px){.pf{padding:26px}.plist{padding:8px 22px 12px}}
 </style>
 <link rel="stylesheet" href="/assets/menu.css">
 <script src="/assets/menu.js" defer></script>
@@ -64,113 +74,146 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Paid features</nav>
 <span class="kicker">Paid features</span>
 <h1>Paid features, <span class="accent">explained</span></h1>
-<p class="lede">Decision Debrief is pay-per-letter, with no monthly subscription. You pay only when you want a letter read or a document made. The free tools and the sample letter stay free. Below is what each paid feature does, how it works, and what it costs.</p>
-<nav class="jump" aria-label="On this page">
-<a href="#readings">Letter readings</a><a href="#doctor">Doctor Letter Kit</a><a href="#symptoms">Symptom Log Summary</a><a href="#statement">Statement Polish</a><a href="#appeal">Appeal Packet</a><a href="#paying">How paying works</a>
-</nav>
+<p class="lede">Decision Debrief is pay-per-letter, with no monthly subscription. You pay only when you want a letter read or a document made. The free tools and the sample letter stay free.</p>
 <p class="soon-note"><strong>Coming soon · awaiting Apple review:</strong> The items marked this way arrive with the next app update, which is now in Apple review. Everything else listed is in the current app.</p>
-<a class="btn ghost video-link" href="/how-to.html#part-6"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Watch the Paid Features video</a>
 </div></section>
 
-<section class="sec" id="readings"><div class="wrap narrow">
-<h2>Letter readings</h2>
-<p class="lede" style="margin:10px 0 16px">A letter reading turns a VA letter into a plain-English debrief. Each reading covers one letter.</p>
-<div class="pf" >
-<table class="price-table">
-<tr><td>Disability compensation letter reading</td><td>$19.99</td></tr>
-<tr><td>Survivor benefits (DIC) letter reading<span class="soon-badge">Coming soon · awaiting Apple review</span></td><td>$14.99</td></tr>
-<tr><td>C&amp;P exam (DBQ) reading</td><td>$14.99</td></tr>
-<tr><td>Chapter 35 DEA letter reading<span class="soon-badge">Coming soon · awaiting Apple review</span></td><td>$9.99</td></tr>
-<tr><td>C&amp;P exam add-on to a paid letter</td><td>$9.99</td></tr>
-</table>
-<h4>What it does</h4>
-<p>It reads your decision letter and explains it in everyday words. For a disability compensation letter, the debrief goes through each issue, shows what was granted or denied, and puts the letter's exact wording next to the explanation. It also shows your appeal deadline and explains the review options the VA offers.</p>
-<h4>How it works</h4>
-<ol>
-<li>Add your letter by uploading the PDF or taking photos of the pages.</li>
-<li>The app checks what kind of letter it is. The sample letter is free, so you can see a debrief before paying.</li>
-<li>For your own letter, you sign in with your email and a 6-digit code, then pay once for that letter through the App Store. Your phone removes personal details before the letter is sent to be read.</li>
-<li>Your debrief opens, and you can save it or print a one-page summary.</li>
-</ol>
-<h4>How it helps</h4>
-<p>VA letters can be long and full of terms that are hard to follow. The debrief lays out what the letter says, issue by issue, so you can see where you stand and what dates matter. It explains and organizes. It does not file anything with the VA or decide anything for you.</p>
+<section class="sec" id="prices"><div class="wrap narrow">
+<h2>Prices at a glance</h2>
+<p class="plist-hint">Tap any item to jump to its details.</p>
+<div class="plist">
+<h3>Letter readings</h3>
+<a class="prow" href="#disability"><span class="nm">Disability compensation letter reading</span><span class="pr">$19.99</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="prow" href="#dic"><span class="nm">Survivor benefits (DIC) letter reading<span class="soon-badge">Coming soon · awaiting Apple review</span></span><span class="pr">$14.99</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="prow" href="#dbq"><span class="nm">C&amp;P exam (DBQ) reading</span><span class="pr">$14.99</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="prow" href="#ch35"><span class="nm">Chapter 35 DEA letter reading<span class="soon-badge">Coming soon · awaiting Apple review</span></span><span class="pr">$9.99</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="prow" href="#dbq-addon"><span class="nm">C&amp;P exam add-on to a paid letter</span><span class="pr">$9.99</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<h3>Add-ons</h3>
+<a class="prow" href="#doctor"><span class="nm">Doctor Letter Kit<span class="soon-badge">Coming soon · awaiting Apple review</span></span><span class="pr">$2.99</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="prow" href="#symptoms"><span class="nm">Symptom Log Summary<span class="soon-badge">Coming soon · awaiting Apple review</span></span><span class="pr">$3.99</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="prow" href="#statement"><span class="nm">Statement Polish<span class="soon-badge">Coming soon · awaiting Apple review</span></span><span class="pr">$4.99</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="prow" href="#appeal"><span class="nm">Appeal Packet<span class="soon-badge">Coming soon · awaiting Apple review</span></span><span class="pr">$7.99</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
 </div></section>
 
-<section class="sec alt"><div class="wrap narrow">
-<h2>Add-ons: pay for what you need</h2>
-<p class="lede" style="margin:10px 0 16px">The four add-ons are one-time purchases. Each one makes one document, which you can save or share as a PDF. You can find them from the amber "Add-ons" card on the Home screen, or under Free tools.</p>
-<div class="pf-list">
+<section class="sec alt" id="reading-cards"><div class="wrap narrow">
+<h2 class="group-head">Letter readings</h2>
+<p class="lede" style="margin:10px 0 0">A letter reading turns a VA letter into a plain-English debrief. Each reading covers one letter.</p>
+<div class="cards-list">
+<article class="pf" id="disability">
+<div class="pf-kind">Letter reading</div>
+<div class="pf-top"><h3>Disability compensation letter reading</h3><span class="price">$19.99</span></div>
 
+
+<h4>What it does</h4>
+<p>It reads a VA disability compensation decision letter and explains it in everyday words. The debrief goes through each issue, shows what was granted or denied, and puts the letter's exact wording next to the explanation. It also shows your combined rating, your appeal deadline, and explains the review options the VA offers.</p>
+<h4>How it works</h4>
+<ol><li>Add your letter by uploading the PDF or taking photos of the pages.</li><li>The app checks what kind of letter it is. The sample letter is free, so you can see a debrief before paying.</li><li>For your own letter, you sign in with your email and a 6-digit code, then pay once for that letter through the App Store. Your phone removes personal details before the letter is sent to be read.</li><li>Your debrief opens, and you can save it or print a one-page summary.</li></ol>
+<h4>How it helps</h4>
+<p>VA letters can be long and full of terms that are hard to follow. The debrief lays out what the letter says, issue by issue, so you can see where you stand and what dates matter. It explains and organizes. It does not file anything with the VA or decide anything for you.</p>
+<a class="back-link" href="#prices">&uarr; Back to prices</a>
+</article><article class="pf" id="dic">
+<div class="pf-kind">Letter reading</div>
+<div class="pf-top"><h3>Survivor benefits (DIC) letter reading</h3><span class="price">$14.99</span></div>
+<span class="soon-badge">Coming soon · awaiting Apple review</span>
+
+<h4>What it does</h4>
+<p>It reads a DIC (Dependency and Indemnity Compensation) survivor benefits letter and explains it in everyday words. DIC is a benefit for eligible surviving spouses, children, and sometimes parents. It is not a disability rating for the survivor. The debrief includes a short guide on how to read this kind of letter.</p>
+<h4>How it works</h4>
+<ol><li>Add the letter by uploading the PDF or taking photos of the pages.</li><li>For your own letter, you sign in with your email and a 6-digit code, then pay once for that letter through the App Store. Your phone removes personal details before the letter is sent to be read.</li><li>Your debrief opens, with a card that opens the guide "DIC / survivor benefits," which covers how to read this letter.</li></ol>
+<h4>How it helps</h4>
+<p>A survivor benefits letter can be hard to read at a difficult time. The debrief puts what the letter says in plain words, so you can see what was decided. If you disagree, a survivor decision has the same three general review options as other VA decisions: Supplemental Claim, Higher-Level Review, and Board Appeal.</p>
+<a class="back-link" href="#prices">&uarr; Back to prices</a>
+</article><article class="pf" id="dbq">
+<div class="pf-kind">Letter reading</div>
+<div class="pf-top"><h3>C&amp;P exam (DBQ) reading</h3><span class="price">$14.99</span></div>
+
+
+<h4>What it does</h4>
+<p>It reads a C&amp;P exam report, also called a DBQ (disability benefits questionnaire), and explains it in plain language. A DBQ is the form a C&amp;P examiner completes. It holds medical findings for VA to use, and it is not itself a rating decision.</p>
+<h4>How it works</h4>
+<ol><li>Add the exam report by uploading the PDF or taking photos of the pages.</li><li>For your own letter, you sign in with your email and a 6-digit code, then pay once for that letter through the App Store. Your phone removes personal details before the letter is sent to be read.</li><li>Your reading opens, with a card that opens the guide "How to read this exam," which covers nexus wording and what the measurements line up with.</li></ol>
+<h4>How it helps</h4>
+<p>Exam reports use medical terms and measurements that can be hard to connect to a claim. The reading explains what the examiner wrote, including wording like "at least as likely as not," so you can follow it. VA still weighs the exam with the rest of the file.</p>
+<a class="back-link" href="#prices">&uarr; Back to prices</a>
+</article><article class="pf" id="ch35">
+<div class="pf-kind">Letter reading</div>
+<div class="pf-top"><h3>Chapter 35 DEA letter reading</h3><span class="price">$9.99</span></div>
+<span class="soon-badge">Coming soon · awaiting Apple review</span>
+
+<h4>What it does</h4>
+<p>It reads a Chapter 35 DEA (Dependents' Educational Assistance) letter and explains it in everyday words. Chapter 35 helps a spouse or child pay for school or training when VA has found the veteran permanently and totally disabled, or in other survivor situations the law names.</p>
+<h4>How it works</h4>
+<ol><li>Add the letter by uploading the PDF or taking photos of the pages.</li><li>For your own letter, you sign in with your email and a 6-digit code, then pay once for that letter through the App Store. Your phone removes personal details before the letter is sent to be read.</li><li>Your debrief opens, with a card that opens the guide "Using Chapter 35," which covers Form 22-5490, approved schools, months, and time limits.</li></ol>
+<h4>How it helps</h4>
+<p>It puts what the letter says in plain words and points to how the benefit is used, so a spouse or child can see what comes next. The application is VA Form 22-5490, which can be filed on VA.gov after the grant.</p>
+<a class="back-link" href="#prices">&uarr; Back to prices</a>
+</article><article class="pf" id="dbq-addon">
+<div class="pf-kind">Letter reading</div>
+<div class="pf-top"><h3>C&amp;P exam add-on to a paid letter</h3><span class="price">$9.99</span></div>
+
+
+<h4>What it does</h4>
+<p>It adds a C&amp;P exam (DBQ) reading to a decision letter you have already paid to have read, so the exam report and the letter can be looked at together.</p>
+<h4>How it works</h4>
+<ol><li>Open the debrief of a letter you already paid to have read.</li><li>On the debrief, find the "C&amp;P exam add-on" card and tap "Add DBQ reading." The store sheet shows the price.</li><li>After payment, the add-on is attached to that letter, and a "How to read an exam" button opens the exam guide.</li></ol>
+<h4>How it helps</h4>
+<p>A decision letter often refers to what the C&amp;P exam found. Adding the exam reading keeps the exam explanation with the letter it belongs to, so you can see both in one place.</p>
+<a class="back-link" href="#prices">&uarr; Back to prices</a>
+</article>
+</div>
+</div></section>
+
+<section class="sec" id="addon-cards"><div class="wrap narrow">
+<h2 class="group-head">Add-ons: pay for what you need</h2>
+<p class="lede" style="margin:10px 0 0">The four add-ons are one-time purchases. Each one makes one document, which you can save or share as a PDF. You can find them from the amber "Add-ons" card on the Home screen, or under Free tools.</p>
+<div class="cards-list">
 <article class="pf" id="doctor">
+<div class="pf-kind">Add-on</div>
 <div class="pf-top"><h3>Doctor Letter Kit</h3><span class="price">$2.99</span></div>
 <span class="soon-badge">Coming soon · awaiting Apple review</span>
 <p class="pf-sub">Prepare to ask your doctor for a nexus letter</p>
 <h4>What it does</h4>
 <p>It makes a packet you can hand your doctor when you ask for a nexus letter, which is a medical opinion that links your condition to your service. The packet has a cover letter, a list of what the opinion usually addresses, a short explanation of how VA reads opinion language like "at least as likely as not," and a list of what to bring to the appointment.</p>
 <h4>How it works</h4>
-<ol>
-<li>Open Doctor Letter Kit from the Add-ons screen.</li>
-<li>Enter your name, your doctor's name, and the condition. Choose whether it relates directly to service or is secondary to a service-connected condition, and briefly note what happened in service.</li>
-<li>Tap "Create doctor kit" and pay $2.99 once.</li>
-<li>Save or share the packet as a PDF, and bring it to your appointment.</li>
-</ol>
+<ol><li>Open Doctor Letter Kit from the Add-ons screen.</li><li>Enter your name, your doctor's name, and the condition. Choose whether it relates directly to service or is secondary to a service-connected condition, and briefly note what happened in service.</li><li>Tap "Create doctor kit" and pay $2.99 once.</li><li>Save or share the packet as a PDF, and bring it to your appointment.</li></ol>
 <h4>How it helps</h4>
 <p>It helps you prepare for the appointment and make a clear written request for a nexus letter, with a list of points to cover. Your doctor writes the medical opinion in their own words, and only if they agree. The kit does not write the opinion, and it does not promise any result.</p>
-</article>
-
-<article class="pf" id="symptoms">
+<a class="back-link" href="#prices">&uarr; Back to prices</a>
+</article><article class="pf" id="symptoms">
+<div class="pf-kind">Add-on</div>
 <div class="pf-top"><h3>Symptom Log Summary</h3><span class="price">$3.99</span></div>
 <span class="soon-badge">Coming soon · awaiting Apple review</span>
+
 <h4>What it does</h4>
 <p>It turns the symptom log entries you type in into a one-page summary you can hand a C&amp;P examiner or your doctor. The summary shows your entries at a glance, plus notes from recent entries.</p>
 <h4>How it works</h4>
-<ol>
-<li>Open Symptom Log Summary and pick which log it is, such as headaches or sleep.</li>
-<li>Add your entries: the date, severity from 0 to 10, how long it lasted, whether you had to stop what you were doing, and a short note. Typing entries is free, and they stay on your phone.</li>
-<li>When you're ready, tap "Create one-page summary" and pay $3.99 once.</li>
-<li>Save or share the summary as a PDF.</li>
-</ol>
+<ol><li>Open Symptom Log Summary and pick which log it is, such as headaches or sleep.</li><li>Add your entries: the date, severity from 0 to 10, how long it lasted, whether you had to stop what you were doing, and a short note. Typing entries is free, and they stay on your phone.</li><li>When you're ready, tap "Create one-page summary" and pay $3.99 once.</li><li>Save or share the summary as a PDF.</li></ol>
 <h4>How it helps</h4>
 <p>Days or weeks of notes can be hard to sum up from memory during an exam or appointment. A single page puts your own record in one place, so it's easier to talk about how often symptoms happen and how they affect your day.</p>
-</article>
-
-<article class="pf" id="statement">
+<a class="back-link" href="#prices">&uarr; Back to prices</a>
+</article><article class="pf" id="statement">
+<div class="pf-kind">Add-on</div>
 <div class="pf-top"><h3>Statement Polish</h3><span class="price">$4.99</span></div>
 <span class="soon-badge">Coming soon · awaiting Apple review</span>
+
 <h4>What it does</h4>
 <p>It takes the draft you made in the free Statement Builder and organizes it into a clear statement on VA Form 21-4138 or 21-10210. It keeps your facts and your words, and nothing is added.</p>
 <h4>How it works</h4>
-<ol>
-<li>Use the free Statement Builder to answer a few questions in your own words.</li>
-<li>Open Statement Polish. It shows your current draft.</li>
-<li>Tap "Polish my statement" and pay $4.99 once.</li>
-<li>You get the statement in labeled sections, with tidy sentences and a certification line, plus a short list of gaps to consider before you sign. Save or share it as a PDF, or open the official blank form.</li>
-</ol>
+<ol><li>Use the free Statement Builder to answer a few questions in your own words.</li><li>Open Statement Polish. It shows your current draft.</li><li>Tap "Polish my statement" and pay $4.99 once.</li><li>You get the statement in labeled sections, with tidy sentences and a certification line, plus a short list of gaps to consider before you sign. Save or share it as a PDF, or open the official blank form.</li></ol>
 <h4>How it helps</h4>
 <p>A statement is easier to follow when it's organized. This keeps your own account, arranged so a reader can follow it, and points out spots you may want to fill in before you sign.</p>
-</article>
-
-<article class="pf" id="appeal">
+<a class="back-link" href="#prices">&uarr; Back to prices</a>
+</article><article class="pf" id="appeal">
+<div class="pf-kind">Add-on</div>
 <div class="pf-top"><h3>Appeal Packet</h3><span class="price">$7.99</span></div>
 <span class="soon-badge">Coming soon · awaiting Apple review</span>
+
 <h4>What it does</h4>
 <p>After a decision letter has been read, the packet works from the letter's own reasons for each issue. It matches a review lane to your answers: Supplemental Claim, Higher-Level Review, or Board Appeal. It also gives you a checklist, the right VA form, a draft summary built from the denial reasons, and your filing deadline.</p>
 <h4>How it works</h4>
-<ol>
-<li>Start from a letter you've already analyzed, or try it on the sample letter. You can preview the sample packet for free.</li>
-<li>Pick the issue you want reviewed.</li>
-<li>Answer three questions: whether you have new evidence VA hasn't seen, whether you think the evidence VA already had supports a different result, and whether you want a Veterans Law Judge to review it.</li>
-<li>Tap "Build my appeal packet" and pay $7.99 once. Save or share the packet as a PDF.</li>
-</ol>
+<ol><li>Start from a letter you've already analyzed, or try it on the sample letter. You can preview the sample packet for free.</li><li>Pick the issue you want reviewed.</li><li>Answer three questions: whether you have new evidence VA hasn't seen, whether you think the evidence VA already had supports a different result, and whether you want a Veterans Law Judge to review it.</li><li>Tap "Build my appeal packet" and pay $7.99 once. Save or share the packet as a PDF.</li></ol>
 <h4>How it helps</h4>
 <p>It puts the lane, the form, the deadline, and the reasons the letter gave in one place, so you can see what the decision said and what a review would look at. The lane shown matches your answers to how VA describes each lane. It's general information, and you can choose a different lane. An accredited representative can help at no charge.</p>
+<a class="back-link" href="#prices">&uarr; Back to prices</a>
 </article>
-
 </div>
 </div></section>
 
-<section class="sec" id="paying"><div class="wrap narrow">
+<section class="sec alt" id="paying"><div class="wrap narrow">
 <h2>How paying works</h2>
 <div class="pf">
 <ul style="margin:0;padding-left:20px">
