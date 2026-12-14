@@ -27,25 +27,31 @@
 .howto .len{color:#8ea0b8;font-size:13px;margin-top:8px}
 .howto video{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:14px;background:#060c17;border:1px solid var(--line-strong)}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.jump-label{flex-basis:100%;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--gold)}
+.jump a{font-size:14px;padding:8px 12px}
+.howto{scroll-margin-top:12px}
 .jump a{font-size:13px;color:#d6e2f2;border:1px solid var(--line-strong);border-radius:8px;padding:6px 10px;background:rgba(91,157,255,.06);text-decoration:none}
 @media (min-width:760px){
   .howto{grid-template-columns:1fr 300px;align-items:center;padding:24px}
   .howto video{max-width:300px}
 }
 </style>
+<link rel="stylesheet" href="/assets/menu.css">
+<script src="/assets/menu.js" defer></script>
 </head>
 <body>
 <div class="glow"></div>
-<header class="topbar"><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.png" alt="Decision Debrief"></a><a class="toplink" href="/">&larr; Home</a></div></header>
+<header class="topbar" data-menu-host><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.png" alt="Decision Debrief"></a><div class="menu-actions"><a class="toplink" href="/">&larr; Home</a></div></div></header>
 <main>
 <section class="page-hero"><div class="wrap narrow">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / How-to videos</nav>
 <span class="kicker">How-to videos</span>
 <h1>Learn Decision Debrief, <span class="accent">step by step</span></h1>
 <p class="lede">Six short videos, about two minutes each. Watch them in order, or jump to the part you need. Each video uses the sample letter, so you can follow along.</p>
-<div class="jump">
-<a href="#part-1">1. Uploading</a><a href="#part-2">2. Analyzing</a><a href="#part-3">3. Each issue</a><a href="#part-4">4. Buttons</a><a href="#part-5">5. Free tools</a><a href="#part-6">6. Paid features</a>
-</div>
+<nav class="jump" aria-label="Jump to a part">
+<span class="jump-label">Jump to a part:</span>
+<a href="#part-1">Part 1: Uploading Your Decision Letter</a><a href="#part-2">Part 2: Analyzing Your Letter</a><a href="#part-3">Part 3: Reviewing Each Issue</a><a href="#part-4">Part 4: What Each Button Does</a><a href="#part-5">Part 5: Using the Free Tools</a><a href="#part-6">Part 6: Paid Features</a>
+</nav>
 </div></section>
 <section class="sec"><div class="wrap narrow"><div class="howto-list">
 

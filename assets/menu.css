@@ -1,0 +1,22 @@
+/* Mobile / site menu. Shared by every page. Desktop (900px and up) keeps the existing header. */
+.menu-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display,"Barlow Condensed","Arial Narrow",sans-serif);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:15px;color:var(--text,#f3f6fa);background:rgba(91,157,255,.07);border:1px solid var(--line-strong,rgba(127,178,255,.30));border-radius:999px;padding:8px 14px;cursor:pointer;line-height:1}
+.menu-btn .bars{display:inline-flex;flex-direction:column;gap:3px;width:16px}
+.menu-btn .bars span{display:block;height:2px;background:currentColor;border-radius:2px}
+.menu-btn:focus-visible,.site-menu a:focus-visible{outline:2px solid var(--gold,#e2b24a);outline-offset:2px}
+.menu-host{position:relative}
+.site-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;min-width:230px;max-width:calc(100vw - 32px);background:#111d30;border:1px solid var(--line-strong,rgba(127,178,255,.30));border-radius:14px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.site-menu[hidden]{display:none}
+.site-menu a{display:block;padding:12px 14px;border-radius:10px;color:var(--text,#f3f6fa);text-decoration:none;font-size:16px;font-weight:500}
+.site-menu a:hover,.site-menu a:focus{background:rgba(91,157,255,.12)}
+.site-menu a.hl{color:var(--gold,#e2b24a)}
+.menu-actions{display:flex;align-items:center;gap:10px}
+/* homepage: the desktop nav header is hidden on phones, so show it there with the menu button */
+@media (max-width:899px){
+  header.nav.menu-host-top{display:block}
+  header.nav.menu-host-top .nav-brand img{display:block;height:40px}
+  header.nav.menu-host-top .wrap{padding-top:12px}
+}
+@media (min-width:900px){
+  .menu-btn{display:none}
+  .site-menu{display:none}
+}
