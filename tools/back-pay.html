@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0DM4V2ENC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-T0DM4V2ENC');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VA Back Pay Calculator: Retro Pay Estimate | Decision Debrief</title>
+<meta name="description" content="Free VA back pay calculator. Enter the effective date, old and new ratings, and dependents to estimate retro pay from official VA.gov rate tables, with the math in plain English.">
+<link rel="canonical" href="https://decision-debrief.com/tools/back-pay.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Decision Debrief">
+<meta property="og:title" content="VA Back Pay Calculator: Retro Pay Estimate | Decision Debrief">
+<meta property="og:description" content="Free VA back pay calculator. Enter the effective date, old and new ratings, and dependents to estimate retro pay from official VA.gov rate tables, with the math in plain English.">
+<meta property="og:url" content="https://decision-debrief.com/tools/back-pay.html">
+<meta property="og:image" content="https://decision-debrief.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Decision Debrief: your VA decision letter, finally in plain English">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VA Back Pay Calculator: Retro Pay Estimate | Decision Debrief">
+<meta name="twitter:description" content="Free VA back pay calculator. Enter the effective date, old and new ratings, and dependents to estimate retro pay from official VA.gov rate tables, with the math in plain English.">
+<meta name="twitter:image" content="https://decision-debrief.com/assets/og-image.png">
+<meta name="apple-itunes-app" content="app-id=6844838412">
+<meta name="theme-color" content="#0a1322">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tools.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "VA Back Pay Calculator: Retro Pay Estimate | Decision Debrief", "description": "Free VA back pay calculator. Enter the effective date, old and new ratings, and dependents to estimate retro pay from official VA.gov rate tables, with the math in plain English.", "url": "https://decision-debrief.com/tools/back-pay.html", "isPartOf": {"@type": "WebSite", "name": "Decision Debrief", "url": "https://decision-debrief.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://decision-debrief.com/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://decision-debrief.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "VA back pay calculator", "item": "https://decision-debrief.com/tools/back-pay.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When does VA back pay start?", "acceptedAnswer": {"@type": "Answer", "text": "VA does not pay a partial month. Compensation at the new rating starts on the first of the month after the effective date."}}, {"@type": "Question", "name": "Why can the monthly difference change during the back-pay period?", "acceptedAnswer": {"@type": "Answer", "text": "VA rates change on December 1 when a COLA takes effect. This estimate uses the published rate table for each payable month."}}, {"@type": "Question", "name": "Is this the amount VA will deposit?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is an estimate. Actual back pay can differ for offsets, drill pay, withholdings, or dependent effective dates."}}]}]</script>
+<link rel="stylesheet" href="/assets/menu.css">
+<script src="/assets/menu.js" defer></script>
+</head>
+<body>
+<div class="glow"></div>
+<header class="topbar" data-menu-host><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.png" alt="Decision Debrief"></a><div class="menu-actions"><a class="toplink" href="/tools/">All free tools</a></div></div></header>
+<main>
+<section class="page-hero"><div class="wrap mid"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / VA back pay calculator</nav><span class="kicker">New · Free tool</span><h1>VA back pay <span class="accent">calculator</span></h1><p class="lede">VA pays from the first of the month after the effective date. It does not pay a partial month. This estimate uses the VA.gov rate tables, including historical tables for recent years.</p>
+      <div class="store-badges">
+        <a class="store-apple" href="https://apps.apple.com/us/app/decision-debrief/id6844838412"><img src="/assets/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
+        <a class="store-google" href="https://play.google.com/store/apps/details?id=com.veteranadvocacygroup.decisiondebrief"><img src="/assets/get-it-on-google-play.png" width="134" height="40" alt="Get it on Google Play"></a>
+      </div>
+</div></section>
+<section class="sec"><div class="wrap mid"><div class="tool-box no-print">
+<div class="grid-2">
+<label><span class="field-label" style="margin-top:0">Previous VA rating</span><select class="field" id="bp-old"></select></label>
+<label><span class="field-label" style="margin-top:0">New VA rating</span><select class="field" id="bp-new"></select></label>
+</div>
+<div class="grid-2">
+<label><span class="field-label">Effective date</span><input class="field" id="bp-eff" type="date"></label>
+<label><span class="field-label">Decision / award date</span><input class="field" id="bp-award" type="date"></label>
+</div>
+<p class="field-label">Household</p>
+<div class="chip-row"><button class="chip" type="button" id="bp-alone">Veteran alone</button></div>
+<div class="check-row"><label><input id="bp-spouse" type="checkbox"> Spouse</label><label><input id="bp-aa" type="checkbox"> Spouse receiving Aid and Attendance</label></div>
+<div class="grid-2">
+<label><span class="field-label">Children under 18</span><select class="field" id="bp-children"></select></label>
+<label><span class="field-label">Children over 18 in school</span><select class="field" id="bp-school"></select></label>
+</div>
+<label class="field-label" for="bp-parents">Dependent parents</label>
+<select class="field" id="bp-parents"></select>
+<p class="note">Dependent amounts start at 30%. Mixed children and parents are not in the verified tables.</p>
+<div class="result" id="bp-result" aria-live="polite"></div>
+</div>
+<div id="bp-steps"></div>
+<div id="bp-months"></div>
+<p class="note">Estimate only. VA does not pay a partial month. Actual back pay can differ for offsets, drill pay, separation pay, withholdings, or dependent effective dates. This is not a VA award. Decision Debrief explains and organizes. It is not affiliated with or endorsed by the VA.</p>
+</div></section>
+<section class="sec alt"><div class="wrap mid"><h2>Questions</h2>
+<details class="fold"><summary>When does VA back pay start?</summary><div class="body"><p>VA does not pay a partial month. Compensation at the new rating starts on the first of the month after the effective date.</p></div></details>
+<details class="fold"><summary>Why can the monthly difference change during the back-pay period?</summary><div class="body"><p>VA rates change on December 1 when a COLA takes effect. This estimate uses the published rate table for each payable month.</p></div></details>
+<details class="fold"><summary>Is this the amount VA will deposit?</summary><div class="body"><p>No. This is an estimate. Actual back pay can differ for offsets, drill pay, withholdings, or dependent effective dates.</p></div></details>
+</div></section>
+<section class="sec"><div class="wrap mid"><div class="app-cta"><span class="kicker">Decision Debrief app</span><h2 style="margin-top:12px">Get the full app for letter readings and offline tools</h2><p class="lede">Decision Debrief is free to download with free tools built in and optional paid features. Upload a VA decision letter and see what was granted, what was denied, and why, in plain English, with your appeal deadline and the review options. These free tools are also in the app, including offline use.</p>
+      <div class="store-badges">
+        <a class="store-apple" href="https://apps.apple.com/us/app/decision-debrief/id6844838412"><img src="/assets/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
+        <a class="store-google" href="https://play.google.com/store/apps/details?id=com.veteranadvocacygroup.decisiondebrief"><img src="/assets/get-it-on-google-play.png" width="134" height="40" alt="Get it on Google Play"></a>
+      </div>
+</div><h3 style="margin-top:34px;font-size:20px">More free tools</h3><div class="chips"><a href="/tools/state-benefits.html">State benefits finder</a><a href="/tools/back-pay.html">VA back pay calculator</a><a href="/tools/payday-calendar.html">VA payday calendar</a><a href="/tools/symptom-logs.html">Symptom logs</a><a href="/tools/va-forms.html">Common VA forms</a><a href="/tools/tdiu-checker.html">TDIU checker</a><a href="/tools/statement-builder.html">Statement builder</a><a href="/tools/c-and-p-exam-prep.html">C&amp;P exam prep</a><a href="/tools/secondary-conditions.html">Secondary condition explorer</a><a href="/tools/smc-dependent-rates.html">SMC and dependent pay</a><a href="/tools/appeal-deadline.html">Appeal deadline calculator</a></div></div></section>
+</main>
+<footer><div class="wrap"><img src="/assets/logo.png" alt="Decision Debrief"><div class="foot-links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Free tools</a><a href="/how-to.html">How-to videos</a><a href="/paid-features.html">Paid features</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/delete-account.html">Delete account</a></div><div class="disc"><strong>Built with input from a VA-accredited claims agent.</strong><br>General information only, not representation or legal advice.<br>Not affiliated with or endorsed by the VA.</div></div></footer>
+<script type="module" src="/assets/js/backpay-page.js"></script>
+</body>
+</html>

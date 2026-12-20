@@ -240,6 +240,7 @@
   .soon-letters { margin-top: 14px; }
 
   /* tools */
+  .new-tools { display: grid; gap: 16px; margin: 0 0 22px; }
   .tools { display: grid; gap: 16px; }
   .tool { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; position: relative; overflow: hidden; }
   .tool::after { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%;
@@ -332,6 +333,7 @@
     .shot-row { grid-template-columns: repeat(3, 1fr); max-width: 900px; margin-left: auto; margin-right: auto; }
     .soon-grid { grid-template-columns: repeat(3, 1fr); }
     .tools { grid-template-columns: 1fr 1fr; gap: 22px; }
+    .new-tools { grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .tool { padding: 34px; }
     .office { padding: 60px 40px; }
     .video-frame { width: 340px; }
@@ -425,7 +427,7 @@
    "name": "How much does Decision Debrief cost?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Decision Debrief is pay-per-letter with no monthly subscription. You only pay when you have a VA decision letter you want analyzed, right through the App Store or Google Play. Free tools like the VA disability calculator, the C&P exam prep guide and the presumptive condition checker are free for everyone."
+    "text": "Decision Debrief is pay-per-letter with no monthly subscription. You only pay when you have a VA decision letter you want analyzed, right through the App Store or Google Play. Free tools like the VA disability calculator, the state benefits finder, the back pay calculator, and the payday calendar are free for everyone."
    }
   },
   {
@@ -660,6 +662,23 @@
       </div>
       <div class="shot"><div class="phone"><img src="assets/14-va-disability-calculator.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Decision Debrief Free VA Disability Calculator showing an official 80 percent VA rating from a 78.27 percent exact combined value, an estimated 2,492.83 dollars tax-free monthly pay for a veteran with a spouse and one child, and tap-to-add rating buttons with left and right arm and leg options for the bilateral factor"></div></div>
     </div>
+    <div class="new-tools">
+      <a class="tool tool-link" href="tools/state-benefits.html">
+        <div class="free">New · Free</div>
+        <h3>State veteran benefits finder</h3>
+        <p>All 50 states and DC. Filter by rating and category, open How to Claim guides, and share a state link such as ?state=PA.</p>
+      </a>
+      <a class="tool tool-link" href="tools/back-pay.html">
+        <div class="free">New · Free</div>
+        <h3>VA back pay calculator</h3>
+        <p>Effective date, previous and new ratings, and dependents. See payable months and estimated retro pay from VA.gov rates.</p>
+      </a>
+      <a class="tool tool-link" href="tools/payday-calendar.html">
+        <div class="free">New · Free</div>
+        <h3>VA payday calendar</h3>
+        <p>Live countdown to the next VA disability deposit, the 2026–2027 schedule, and a COLA what-if estimator.</p>
+      </a>
+    </div>
     <div class="tools">
       <a class="tool tool-link" href="tools/symptom-logs.html">
         <div class="free">Free</div>
@@ -734,7 +753,7 @@
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>How much does Decision Debrief cost?</summary>
-        <p>Decision Debrief is pay-per-letter with no monthly subscription. You only pay when you have a VA decision letter you want analyzed, right through the App Store or Google Play. Free tools like the VA disability calculator, the C&amp;P exam prep guide and the presumptive condition checker are free for everyone.</p>
+        <p>Decision Debrief is pay-per-letter with no monthly subscription. You only pay when you have a VA decision letter you want analyzed, right through the App Store or Google Play. Free tools like the VA disability calculator, the state benefits finder, the back pay calculator, and the payday calendar are free for everyone.</p>
       </details>
       <details class="faq-item">
         <summary>What kinds of VA letters does it work with?</summary>
