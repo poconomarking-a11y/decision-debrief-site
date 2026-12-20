@@ -13,12 +13,12 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | Decision Debrief</title>
-<meta name="description" content="How Decision Debrief handles your information: personal details are removed on your phone, data is encrypted, the app has no ads or tracking, and data is never sold.">
+<meta name="description" content="How Decision Debrief handles your information: personal details are removed on your phone, optional VA Blue Button, C-File, and medical uploads are unpacked, processed in memory, and discarded, data is encrypted, and data is never sold.">
 <link rel="canonical" href="https://decision-debrief.com/privacy.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Decision Debrief">
 <meta property="og:title" content="Privacy Policy | Decision Debrief">
-<meta property="og:description" content="How Decision Debrief handles your information: personal details are removed on your phone, data is encrypted, the app has no ads or tracking, and data is never sold.">
+<meta property="og:description" content="How Decision Debrief handles your information: personal details are removed on your phone, optional VA Blue Button, C-File, and medical uploads are unpacked, processed in memory, and discarded, data is encrypted, and data is never sold.">
 <meta property="og:url" content="https://decision-debrief.com/privacy.html">
 <meta property="og:image" content="https://decision-debrief.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Decision Debrief: your VA decision letter, finally in plain English">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy Policy | Decision Debrief">
-<meta name="twitter:description" content="How Decision Debrief handles your information: personal details are removed on your phone, data is encrypted, the app has no ads or tracking, and data is never sold.">
+<meta name="twitter:description" content="How Decision Debrief handles your information: personal details are removed on your phone, optional VA Blue Button, C-File, and medical uploads are unpacked, processed in memory, and discarded, data is encrypted, and data is never sold.">
 <meta name="twitter:image" content="https://decision-debrief.com/assets/og-image.png">
 <meta name="apple-itunes-app" content="app-id=6844838412">
 <link rel="icon" href="assets/favicon.png">
@@ -51,6 +51,12 @@
   a { color:var(--blue-soft); }
   .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px 22px; margin:18px 0; }
   .card h2 { margin-top:0; }
+  .card.prominent { border-color:rgba(226,178,74,.55); background:linear-gradient(180deg,rgba(226,178,74,.08),rgba(17,29,48,0) 42%),var(--card); }
+  .card.prominent h2 { color:var(--text); }
+  .card.prominent .kicker { display:inline-flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:14px; color:var(--gold); margin:0 0 8px; }
+  .card.prominent .kicker::before { content:""; width:22px; height:2px; background:var(--gold); }
+  .card.prominent p, .card.prominent li { color:#d3ddeb; }
+  .card.prominent strong { color:var(--text); }
   .btn { display:inline-flex; align-items:center; justify-content:center; font-weight:600; font-size:16px; color:#fff; background:linear-gradient(180deg,#5b9dff,#2f74e6); border-radius:12px; padding:14px 22px; text-decoration:none; box-shadow:0 8px 24px rgba(47,116,230,.35); }
   footer { position:relative; z-index:1; margin-top:48px; padding:32px 0 36px; text-align:center; border-top:1px solid var(--line); }
   footer img { width:150px; }
@@ -66,13 +72,27 @@
 <div class="wrap"><div class="top" data-menu-host><a href="index.html"><img src="assets/logo.png" alt="Decision Debrief"></a><div class="menu-actions"><a class="back" href="index.html">&larr; Home</a></div></div>
 <h1>Privacy Policy</h1>
 <div class="rule"></div>
-<p class="meta">Effective December 19, 2026</p>
+<p class="meta">Effective December 20, 2026</p>
 <p>This policy explains how Decision Debrief handles information. Decision Debrief is published and operated by Veteran Advocacy Group LLC ("we," "us").</p>
+
+<div class="card prominent" id="medical-records">
+  <p class="kicker">Your records</p>
+  <h2>Medical Records &amp; VA Blue Button Uploads</h2>
+  <p>The optional VA Blue Button, C-File &amp; Medical Records Scanner is used only when you choose to upload records you already downloaded. This section explains how those files are handled.</p>
+  <ul>
+    <li><strong>You choose to upload.</strong> Veterans voluntarily choose to upload their own downloaded VA Blue Button report, C-File, or medical records. You can upload a single PDF, multiple PDFs bundled together, or a .zip download. Each scan covers up to 250 pages, and the in-app page-range picker is used for larger C-Files. Those files are used solely for automated document highlighting and organization.</li>
+    <li><strong>Consumer-directed tool, not a HIPAA-covered entity.</strong> Decision Debrief is a consumer-directed educational and document-organization tool. It is not a healthcare provider, health plan, healthcare clearinghouse, or HIPAA-covered entity.</li>
+    <li><strong>Process-and-discard. Zero server storage.</strong> Everything you upload, including a single PDF, bundled PDFs, or a .zip download, is unpacked and processed in memory solely to generate your highlighted report. The report is returned to your device, and the raw files and text are immediately discarded. Raw medical records are not stored on Decision Debrief servers.</li>
+    <li><strong>Never sold, shared, or used to train AI.</strong> Uploaded records are never sold, never shared with advertisers or third-party ad trackers, and never used to train AI models.</li>
+  </ul>
+  <p>The highlighted report stays on your device unless you choose to save or share it yourself. See <a href="paid-features.html#blue-button">VA Blue Button, C-File &amp; Medical Records Scanner</a> for what the tool does.</p>
+</div>
 
 <h2>What we collect</h2>
 <ul>
   <li><strong>Email address.</strong> If you sign in, you sign in with your email address and a one-time code. We use the email to sign you in and to link saved results and purchase records to your account.</li>
   <li><strong>Decision letter content.</strong> Your letter is read on your phone. Before any text is sent for analysis, the app removes personal details such as your name, Social Security number, VA file number and claim number. The cleaned-up text is sent to our analysis service to create your debrief.</li>
+  <li><strong>VA Blue Button reports, C-Files, and medical records.</strong> If you choose to use the VA Blue Button, C-File &amp; Medical Records Scanner, you upload your own downloaded records as a single PDF, multiple PDFs bundled together, or a .zip download. Those files are unpacked and processed in memory to generate your highlighted report, returned to your device, and immediately discarded. Raw medical records are not stored on Decision Debrief servers. See <a href="#medical-records">Medical Records &amp; VA Blue Button Uploads</a>.</li>
   <li><strong>Text you enter for add-ons.</strong> The Personal &amp; Buddy Statement Kit sends your statement draft, and the Appeal Packet Kit sends the draft summary built from your answers and your letter. This text is sent only when you are signed in. Symptom log entries and the answers you give for the Doctor Nexus Letter Kit stay on your phone and are not sent to us.</li>
   <li><strong>Analysis results.</strong> The debrief (the issues in your letter, decisions, ratings, dates and quotes from the letter) can be saved on your phone. If you sign in and choose to save, a copy of the result is stored with your account.</li>
   <li><strong>Purchase records.</strong> Payments are handled by the App Store or Google Play. We do not receive or store your card or payment details. To confirm a purchase and stop the same purchase from being used twice, our server may receive the purchase details from the store (the product, the store transaction ID or purchase token, and the store receipt) and keep a record of it. That record is linked to your account and stores the product, the transaction ID, the store (App Store or Google Play) and the date. Purchases are also kept on your phone.</li>
@@ -80,13 +100,14 @@
 <p>Saved copies store the debrief result only. The letter image and the personal details removed on your phone are not uploaded to your account.</p>
 
 <h2>How we use it</h2>
-<p>We use this information only to provide the app: to sign you in, to generate your debrief, to help word add-on documents, to confirm purchases, and to keep the results you choose to save. We do not show ads, we do not use tracking or advertising tools, and we do not sell your data. We do not share it with data brokers or for advertising.</p>
+<p>We use this information only to provide the app: to sign you in, to generate your debrief, to help word add-on documents, to highlight and organize records you choose to upload, to confirm purchases, and to keep the results you choose to save. We do not show ads, we do not use tracking or advertising tools, and we do not sell your data. We do not share it with data brokers or for advertising. Uploaded VA Blue Button reports, C-Files, and medical records are never sold, never shared with advertisers or third-party ad trackers, and never used to train AI models.</p>
 
 <h2>This website</h2>
 <p>The decision-debrief.com website uses Google Analytics to count visitors and see how the site is used, such as which pages get visited. Google Analytics uses cookies for this. It does not show ads, and we do not sell this information. The Decision Debrief app itself does not use tracking or advertising tools.</p>
 
 <h2>AI processing</h2>
 <p>To create your debrief, the cleaned-up letter text is processed by an AI provider on our behalf, which returns the plain-language breakdown. The same AI provider processes the Personal &amp; Buddy Statement Kit draft and the Appeal Packet Kit draft summary when you are signed in. Our analysis service does not save the letter text or the add-on text after it is processed.</p>
+<p>If you use the VA Blue Button, C-File &amp; Medical Records Scanner, everything you upload is unpacked and processed in memory solely to generate your highlighted report. The raw uploaded PDFs, zip contents, and text are immediately discarded after the report is returned to your device. Those uploaded records are not stored on Decision Debrief servers and are not used to train AI models.</p>
 
 <h2>Service providers</h2>
 <p>We use service providers to run the app, including Supabase for sign-in, the database for saved results and purchase records, and the analysis service, and an AI provider to generate the breakdown and add-on wording. Apple and Google handle payments. They process information only to provide these services to us.</p>
@@ -97,6 +118,7 @@
 <h2>Retention and deletion</h2>
 <p>Results saved on your phone stay there until you delete them or uninstall the app. Results, purchase records and your login saved to your account stay until you delete them. You can delete your saved data and your account from inside the app: open <strong>Account</strong>, tap <strong>Delete my data</strong>, then tap again to confirm. You can also ask us by email. See <a href="delete-account.html">Delete your account</a> for the steps. We complete email requests within 30 days.</p>
 <p>Add-on drafts, symptom log entries and purchase records kept on your phone are removed when you uninstall the app. Purchases themselves are recorded by Apple or Google, and their own policies cover those records.</p>
+<p>Raw uploaded VA Blue Button reports, C-Files, medical PDFs, and .zip downloads are not stored on Decision Debrief servers. They are unpacked and processed in memory, the highlighted report is returned to your device, and the raw files are immediately discarded. A highlighted report you keep on your phone stays there until you delete it or uninstall the app.</p>
 
 <h2>Children</h2>
 <p>Decision Debrief is not directed to children under 18, and we do not knowingly collect information from children under 18.</p>
