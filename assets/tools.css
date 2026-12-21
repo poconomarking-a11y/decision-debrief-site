@@ -162,3 +162,35 @@ footer img{width:150px}
 .tool .new,.card .meta.new{color:#0a1322;background:var(--gold);display:inline-block;border-radius:999px;padding:3px 10px;letter-spacing:.12em}
 @media (max-width:699px){.grid-2,.cola-compare{grid-template-columns:1fr}.benefit-top{flex-direction:column}}
 @media (min-width:900px){.new-tools{grid-template-columns:repeat(3,1fr);gap:22px}}
+/* MOS, deployment, and secondary condition checker */
+.step-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.step-pills span{font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--gold);border:1px solid rgba(226,178,74,.4);border-radius:999px;padding:5px 10px}
+.section-gap{margin-top:28px}
+.job-list{display:grid;gap:8px;margin-top:10px;max-height:320px;overflow:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+.job-pick{display:block;width:100%;text-align:left;font:inherit;color:var(--text);background:#0c1626;border:1px solid var(--line-strong);border-radius:12px;padding:12px 14px;cursor:pointer}
+.job-pick b{display:block;font-size:16px}
+.job-pick span{display:block;margin-top:4px;color:var(--muted);font-size:13.5px;line-height:1.4}
+.job-pick.on{border-color:var(--gold);background:rgba(226,178,74,.14)}
+.job-pick:focus-visible,.era-card:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.era-list{display:grid;gap:10px;margin-top:10px}
+.era-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line-strong);border-radius:14px;padding:12px 14px;background:#0c1626;cursor:pointer}
+.era-card input{margin-top:4px;flex:0 0 auto;width:18px;height:18px}
+.era-card b{display:block;font-size:15.5px;line-height:1.35}
+.era-card small{display:block;margin-top:4px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.era-card.on{border-color:var(--gold);background:rgba(226,178,74,.12)}
+#mos-report{margin-top:18px}
+.report-sec{margin-top:26px}
+.report-sec h2{margin-bottom:12px}
+.result-block{margin-top:12px}
+.result-block h4,.card h4{margin:16px 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-soft);font-family:var(--display)}
+.mos-disclaimer{margin-top:14px}
+.mos-disclaimer a{color:var(--blue-soft)}
+#mos-conditions .chip,#mos-exposures .chip{border-radius:10px}
+@media (min-width:700px){.job-list{grid-template-columns:1fr 1fr;max-height:380px}}
+@media print{
+  #mos-form,.step-pills,.no-print{display:none!important}
+  #mos-report[hidden]{display:block!important}
+  .card,.result,.callout,.app-cta{break-inside:avoid;background:#fff;color:#111;border-color:#ccc}
+  .card p,.card h3,.result p,.lede,.note,.callout,ul.ticks li{color:#111}
+  a{color:#111}
+}
