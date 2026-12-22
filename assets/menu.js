@@ -1,5 +1,5 @@
 (function(){
-  var LINKS=[["How it works","/#how",""],["Features","/#features",""],["Guides","/guides/",""],["Free tools","/tools/",""],["For offices","/#offices",""],["How-to videos","/how-to.html","hl"],["Paid features","/paid-features.html",""],["FAQ","/#faq",""],["Support","/support.html",""]];
+  var LINKS=[["Star Act brief","/star-act-brief.html","hl"],["What's new v1.7.0","/#v170",""],["How it works","/#how",""],["Features","/#features",""],["Guides","/guides/",""],["Free tools","/tools/",""],["For offices","/#offices",""],["How-to videos","/how-to.html",""],["Paid features","/paid-features.html",""],["FAQ","/#faq",""],["Support","/support.html",""]];
   function init(){
     var hosts=document.querySelectorAll('[data-menu-host]');
     hosts.forEach(function(host,idx){
