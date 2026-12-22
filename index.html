@@ -305,7 +305,7 @@
     .wrap { padding: 0 40px; }
     h1 { font-size: 84px; }
     h2 { font-size: 56px; }
-    .nav-links { display: flex; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px 18px; max-width: 820px; }
     .nav-brand img { height: 54px; display: block; }
     header.nav { display: block; }
     .hero { padding: 30px 0 90px; text-align: left; }
@@ -368,6 +368,67 @@
   .calc-spot .calc-cta { margin-top: 18px; }
   .calc-spot .phone { width: 290px; }
   .calc-spot h3 { font-size: 44px; }
+}
+
+/* Breaking news brief */
+.news-spot {
+  display: grid; gap: 18px;
+  background: linear-gradient(160deg, #1a1520, #111d30 55%, #14243a);
+  border: 1px solid rgba(226,178,74,.5);
+  border-radius: 24px; padding: 24px 20px;
+}
+  .news-kicker {
+    display: inline-flex; align-items: center; gap: 8px; justify-self: start; width: fit-content; max-width: 100%;
+    font-family: var(--display); font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    font-size: 13px; color: #0a1322; background: #f0b46a; border-radius: 999px; padding: 5px 12px;
+  }
+.news-spot h2 { margin-top: 12px; font-size: clamp(28px, 7vw, 42px); }
+.news-spot .lede { margin-top: 12px; max-width: 62ch; }
+.news-status {
+  margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid rgba(226,178,74,.4); background: rgba(226,178,74,.08);
+  color: var(--text); font-size: 15px; line-height: 1.5;
+}
+.news-status b { color: var(--gold); }
+.news-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.news-actions .btn { margin-top: 0; }
+
+/* v1.7.0 highlight */
+.v170 {
+  display: grid; gap: 22px;
+  background: var(--card); border: 1px solid rgba(226,178,74,.45);
+  border-radius: 24px; padding: 24px 20px;
+}
+  .v170-live {
+    display: inline-flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%;
+    font-family: var(--display); font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    font-size: 13px; color: #0a1322; background: #7fd8a6; border-radius: 999px; padding: 6px 12px;
+  }
+.v170 h2 { margin-top: 12px; font-size: clamp(28px, 7vw, 44px); }
+.v170 .lede { margin-top: 12px; }
+.v170-grid { display: grid; gap: 12px; margin-top: 18px; }
+.v170-card {
+  background: var(--card-2); border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+}
+.v170-card .lbl {
+  font-family: var(--display); font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  font-size: 13px; color: var(--gold);
+}
+.v170-card h3 { margin-top: 6px; font-size: 24px; }
+.v170-card p { color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: 8px; }
+.v170-shot { margin: 0; }
+.v170-shot img {
+  display: block; width: 100%; height: auto; border-radius: 18px;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 18px 40px rgba(0,0,0,.4);
+}
+.v170 .store-badges { margin-top: 18px; }
+.v170-note { margin-top: 12px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+@media (min-width: 900px) {
+  .news-spot { padding: 36px 40px; }
+  .v170 { grid-template-columns: 1.05fr .95fr; gap: 36px; padding: 36px 40px; align-items: center; }
+  .v170-copy { order: 1; }
+  .v170-shot { order: 2; }
 }
 </style>
 <link rel="stylesheet" href="/assets/menu.css">
@@ -491,6 +552,8 @@
   <div class="wrap">
     <div class="nav-brand"><img src="assets/logo.png" alt="Decision Debrief"></div>
     <nav class="nav-links">
+      <a href="#news">Star Act brief</a>
+      <a href="#v170">v1.7.0</a>
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
       <a href="#tools">Free tools</a>
@@ -521,6 +584,62 @@
     <div class="hero-phones">
       <div class="phone back"><img src="assets/03-appeal-deadline-countdown.png" alt="Decision Debrief appeal deadline countdown screen"></div>
       <div class="phone front"><img src="assets/01-results-where-features-live.png" alt="Decision Debrief results screen for sample veteran James R. Hale"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1B. BREAKING NEWS BRIEF -->
+<section class="sec" id="news">
+  <div class="wrap">
+    <article class="news-spot">
+      <span class="news-kicker">Breaking news brief &middot; Dec 22, 2026</span>
+      <h2>Major Richard Star Take Care of America&rsquo;s Veterans Act</h2>
+      <p class="lede">Congress passed H.R. 9237, a package of more than 60 veterans measures built around the Major Richard Star Act. The enrolled bill was presented to President Trump on December 21, 2026. Veteran organizations, including DAV, the VFW, IAVA, The American Legion, and two dozen partner groups, fought off the harmful sleep apnea and tinnitus rating cuts and then stood together behind the cleaned-up bill.</p>
+      <p class="news-status"><b>Signing status:</b> Awaiting President Trump&rsquo;s signature. Congress.gov lists the latest action as Presented to President on December 21, 2026. As of December 22, 2026, the bill is not yet law.</p>
+      <div class="news-actions">
+        <a class="btn" href="star-act-brief.html">Read the full brief</a>
+        <a class="btn ghost" href="https://www.congress.gov/bill/119th-congress/house-bill/9237/all-info" rel="noopener noreferrer">Congress.gov status</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 1C. V1.7.0 UPDATE -->
+<section class="sec alt" id="v170">
+  <div class="wrap">
+    <div class="v170">
+      <div class="v170-copy">
+        <span class="v170-live">Now live on Apple App Store &amp; Google Play</span>
+        <h2>What&rsquo;s new in v1.7.0</h2>
+        <p class="lede">Decision Debrief is free to download with 16 free tools built in and optional pay-per-use tools &mdash; no subscriptions. Version 1.7.0 adds a Military Transition &amp; ETS Roadmap and a new high-contrast look that is cleaner, sharper, and easier to read on phones.</p>
+        <div class="v170-grid">
+          <div class="v170-card">
+            <div class="lbl">New &middot; Free</div>
+            <h3>Military Transition &amp; ETS Roadmap (TAP)</h3>
+            <p>Free ETS countdown, 12-month timeline, and 180-to-90-day BDD VA claim window built in. No account needed.</p>
+          </div>
+          <div class="v170-card">
+            <div class="lbl">Optional &middot; $9.99 one-time</div>
+            <h3>Full Custom Plan &amp; PDF Transition Binder</h3>
+            <p>Optional tailored 12-month action plan and printable PDF Transition Binder. One-time purchase. No subscription.</p>
+          </div>
+          <div class="v170-card">
+            <div class="lbl">New look</div>
+            <h3>High-contrast screens</h3>
+            <p>Cleaner cards, sharper type, and stronger contrast so the home screen is easier to read on a phone.</p>
+          </div>
+        </div>
+        <div class="store-badges">
+          <a class="store-apple" href="https://apps.apple.com/us/app/decision-debrief/id6844838412">
+            <img src="assets/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store">
+          </a>
+          <a class="store-google" href="https://play.google.com/store/apps/details?id=com.veteranadvocacygroup.decisiondebrief"><img src="assets/get-it-on-google-play.png" width="134" height="40" alt="Get it on Google Play"></a>
+        </div>
+        <p class="v170-note">Free to download. No subscriptions. Apple App Store and Google Play.</p>
+      </div>
+      <figure class="v170-shot">
+        <img src="assets/dd-v170-all-features-highlights.webp" width="1080" height="1350" alt="Decision Debrief version 1.7.0 highlights: now live on the Apple App Store and Google Play, with the new Military Transition and ETS Roadmap, free ETS countdown, optional $9.99 custom plan, and a new high-contrast look">
+      </figure>
     </div>
   </div>
 </section>
@@ -665,6 +784,11 @@
       <div class="shot"><div class="phone"><img src="assets/14-va-disability-calculator.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Decision Debrief Free VA Disability Calculator showing an official 80 percent VA rating from a 78.27 percent exact combined value, an estimated 2,492.83 dollars tax-free monthly pay for a veteran with a spouse and one child, and tap-to-add rating buttons with left and right arm and leg options for the bilateral factor"></div></div>
     </div>
     <div class="new-tools">
+      <a class="tool tool-link" href="#v170">
+        <div class="free">New · Free in the app</div>
+        <h3>ETS / Military Transition Timeline</h3>
+        <p>Free ETS countdown, 12-month TAP timeline, and 180-to-90-day BDD VA claim window. No account needed. In the v1.7.0 app.</p>
+      </a>
       <a class="tool tool-link" href="tools/mos-condition-checker.html">
         <div class="free">New · Free</div>
         <h3>MOS &amp; condition checker</h3>
@@ -748,8 +872,8 @@
   <div class="wrap">
     <div class="office">
       <span class="kicker center">Paid features</span>
-      <h2>15 optional pay-per-use tools</h2>
-      <p class="lede">Decision Debrief is free to download with 16 free tools built in and optional pay-per-use tools. The 16 free built-in tools stay free. There is no subscription. Pay only for the letter reading, kit, or tool you need. The VA Blue Button, C-File &amp; Medical Records Scanner covers up to 2,000 pages per $19.99 scan. Files over 2,000 pages get a built-in page-range picker.</p>
+      <h2>16 optional pay-per-use tools</h2>
+      <p class="lede">Decision Debrief is free to download with 16 free tools built in and optional pay-per-use tools. The 16 free built-in tools stay free. There is no subscription. Pay only for the letter reading, kit, or tool you need. New in v1.7.0: the optional Transition &amp; ETS Roadmap Plan is $9.99 one-time. The VA Blue Button, C-File &amp; Medical Records Scanner covers up to 2,000 pages per $19.99 scan. Files over 2,000 pages get a built-in page-range picker.</p>
       <a class="btn" href="paid-features.html">See paid features and prices</a>
     </div>
   </div>
@@ -812,7 +936,7 @@
   <div class="wrap">
     <img src="assets/logo.png" alt="Decision Debrief">
     <div class="foot-links">
-      <a href="guides/">Guides</a><a href="how-to.html">How-to videos</a><a href="paid-features.html">Paid features</a>
+      <a href="star-act-brief.html">Star Act brief</a><a href="guides/">Guides</a><a href="how-to.html">How-to videos</a><a href="paid-features.html">Paid features</a>
     <a href="privacy.html">Privacy</a>
       <a href="support.html">Support</a>
       <a href="delete-account.html">Delete account</a>
