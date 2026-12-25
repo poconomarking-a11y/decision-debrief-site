@@ -1,12 +1,12 @@
 /**
  * State-by-state veteran benefit summaries for the free finder.
- * Rules are written as eligibility gates (rating, P&T, TDIU), not dollar caps.
+ * Rules combine eligibility gates (rating, P&T, TDIU) with verified 2026–2027 state figures.
  * County, income, and homestead-value rules change. Each row links the official
  * state veterans agency so a veteran can confirm the current rule.
  *
  * Property-tax gates follow published state rules as summarized by state
  * agencies and the Connecticut General Assembly OLR 2024-R-0038 table.
- * Military-retirement tax treatment is the 2026 tax-year pattern: no income
+ * Military-retirement tax treatment is the 2026–2027 tax-year pattern: no income
  * tax, fully exempt, partly exempt, or generally taxed. VA disability pay is
  * tax-free federally and is not taxed by the states.
  */
@@ -39,8 +39,8 @@ function row(id, name, agency, url, extras) {
 export const STATES = [
   row('AL', 'Alabama', 'Alabama Department of Veterans Affairs', 'https://va.alabama.gov', {
     militaryRetirement: 'exempt',
-    militaryNote: 'Alabama does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A homestead exemption is available for a veteran who is permanently and totally disabled. Confirm the current homestead rule with the county and the Alabama Department of Veterans Affairs.' },
+    militaryNote: 'Alabama does not tax military retirement pay or Survivor Benefit Plan (SBP) annuities.',
+    property: { minRating: 100, requiresPT: true, tdiuOk: true, summary: 'A permanently and totally disabled veteran (100% P&T or P&T TDIU) is fully exempt from state, county, and school property taxes on the homestead and up to 160 acres, with no value or income limit. Effective Oct. 1, 2026, HB 155 ends annual re-verification for P&T veterans and HB 77 allows a pre-closing certificate so homestead taxes are excluded from mortgage DTI. Confirm with the county.' },
     vehicles: { minRating: 10, summary: 'Alabama issues veteran plates. A service-connected rating of 10% or higher may waive license tax and registration fees. Confirm with the county licensing office.' },
     outdoors: { minRating: 0, summary: 'Alabama offers veteran hunting and fishing licenses and state-park access rules that depend on residency and rating. Confirm with the state wildlife agency.' },
     education: { minRating: 0, summary: 'Alabama has education benefits for eligible veterans and, in some cases, dependents. Confirm current tuition rules with the state veterans agency.' },
@@ -50,7 +50,7 @@ export const STATES = [
   row('AK', 'Alaska', 'Alaska Office of Veterans Affairs', 'https://veterans.alaska.gov', {
     militaryRetirement: 'none',
     militaryNote: 'Alaska has no state income tax on wages or retirement pay.',
-    property: { minRating: 50, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 50% or higher service-connected rating may claim a property-tax exemption on the primary residence. The municipality sets the filing. Confirm with the borough or city assessor.' },
+    property: { minRating: 50, requiresPT: false, tdiuOk: true, summary: 'A veteran with a 50% or higher service-connected rating (including TDIU) may exempt the first $150,000 of assessed value on the primary residence (AS 29.45.030). The municipality sets the filing. Confirm with the borough or city assessor.' },
     vehicles: { minRating: 0, summary: 'Alaska issues veteran and disabled-veteran plates. Fee waivers depend on rating and local rules.' },
     outdoors: { minRating: 0, summary: 'Alaska has resident hunting and fishing licenses for veterans, with free or reduced licenses in some disability cases. Confirm with Alaska Fish and Game.' },
     education: { minRating: 0, summary: 'Alaska has education benefits for eligible veterans and dependents. Confirm with the state veterans office.' },
@@ -60,7 +60,7 @@ export const STATES = [
   row('AZ', 'Arizona', 'Arizona Department of Veterans’ Services', 'https://dvs.az.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Arizona does not tax military retirement pay.',
-    property: { minRating: 10, requiresPT: false, tdiuOk: false, summary: 'Arizona offers a property-tax exemption for disabled veterans. The amount depends on the rating, property value, and county rules. A 100% rating is the top tier. Confirm with the county assessor.' },
+    property: { minRating: 10, requiresPT: false, tdiuOk: true, summary: 'Arizona offers a partial property-tax exemption for service-connected disabilities below 100% and a full primary-residence exemption at 100% or TDIU. Starting tax year 2027 (HB 4168, signed June 2026), household income limits are eliminated and TDIU explicitly qualifies for the full exemption; new applicants file Jan. 4–Mar. 1 with the county assessor.', higher: { minRating: 100, requiresPT: false, summary: 'Unlocks at 100% or TDIU: full property-tax exemption on the primary residence (with income limits eliminated starting tax year 2027 under HB 4168).' } },
     vehicles: { minRating: 0, summary: 'Arizona issues veteran plates. Some disabled veterans may qualify for a vehicle license tax exemption. Confirm with ADOT.' },
     outdoors: { minRating: 0, summary: 'Arizona offers veteran hunting and fishing licenses and state-park benefits that depend on residency and rating.' },
     education: { minRating: 0, summary: 'Arizona has tuition benefits for eligible veterans and dependents of certain disabled veterans. Confirm with the state.' },
@@ -70,7 +70,7 @@ export const STATES = [
   row('AR', 'Arkansas', 'Arkansas Department of Veterans Affairs', 'https://www.veterans.arkansas.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Arkansas does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total service-connected rating may claim a homestead and personal-property tax exemption. Confirm with the county collector.' },
+    property: { minRating: 100, requiresPT: true, tdiuOk: true, summary: 'A veteran with a 100% permanent and total service-connected rating, P&T TDIU, or qualifying VA special monthly compensation for limb loss or blindness may claim a full homestead and personal-property tax exemption (Ark. Code 26-3-306). Confirm with the county collector.' },
     vehicles: { minRating: 0, summary: 'Arkansas issues veteran and disabled-veteran plates. Confirm fee rules with the state revenue office.' },
     outdoors: { minRating: 0, summary: 'Arkansas offers veteran hunting and fishing licenses. Disability and residency rules apply.' },
     education: { minRating: 0, summary: 'Arkansas has education benefits for eligible veterans and dependents of certain disabled veterans.' },
@@ -79,8 +79,8 @@ export const STATES = [
   }),
   row('CA', 'California', 'California Department of Veterans Affairs', 'https://www.calvet.ca.gov', {
     militaryRetirement: 'partial',
-    militaryNote: 'California may tax military retirement pay. A partial exclusion can apply when income is under the state limit. Confirm with the Franchise Tax Board.',
-    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'California has a disabled-veterans property-tax exemption for a 100% service-connected total rating, or for certain listed disabilities. The exemption amount is set by the state and can change. Confirm with the county assessor.' },
+    militaryNote: 'For tax years 2025–2029 (AB 53), California excludes up to $20,000 of military retired pay and separately up to $20,000 of SBP payments when federal AGI is $125,000 or less ($250,000 married filing jointly). Confirm with the Franchise Tax Board.',
+    property: { minRating: 100, requiresPT: false, tdiuOk: true, summary: 'California’s Disabled Veterans’ Exemption covers veterans rated 100% or compensated at 100% due to individual unemployability (TDIU). For 2026, the exemption is $180,671 basic or $271,009 low-income. For 2027–2031 under SB 296, 50% of the first $1,000,000 of assessed value is exempt (up to $500,000 basic), or 100% of the first $1,000,000 if household income is $83,474 or less for 2027. Confirm with the county assessor.' },
     vehicles: { minRating: 0, summary: 'California issues veteran plates. Disabled-veteran plates and fee rules depend on the rating and DMV rules.' },
     outdoors: { minRating: 0, summary: 'California offers reduced-fee hunting and fishing licenses for some disabled veterans, and state-park passes in some cases.' },
     education: { minRating: 0, summary: 'CalVet and the College Fee Waiver can cover tuition for eligible dependents of certain disabled veterans. Confirm current rules with CalVet.' },
@@ -89,8 +89,8 @@ export const STATES = [
   }),
   row('CO', 'Colorado', 'Colorado Division of Veterans Affairs', 'https://vets.colorado.gov', {
     militaryRetirement: 'partial',
-    militaryNote: 'Colorado may tax military retirement pay. The amount left out depends on age. Confirm with the Colorado Department of Revenue.',
-    property: { minRating: 100, requiresPT: false, requiresPermanent: true, tdiuOk: false, summary: 'A veteran with a 100% permanent service-connected rating may claim a property-tax exemption on part of the primary residence value. Confirm with the county assessor.' },
+    militaryNote: 'Colorado excludes up to $15,000 of military retirement pay under age 55, up to $20,000 at ages 55–64, and up to $24,000 at age 65 and older. Confirm with the Colorado Department of Revenue.',
+    property: { minRating: 100, requiresPT: false, requiresPermanent: true, tdiuOk: true, summary: 'A veteran with a 100% permanent service-connected rating, or qualifying TDIU (added by Amendment G effective Jan. 1, 2025), may exempt 50% of the first $200,000 of actual value on the primary residence. Confirm with the county assessor.' },
     vehicles: { minRating: 0, summary: 'Colorado issues veteran plates. Disabled-veteran plates and parking privileges depend on the rating.' },
     outdoors: { minRating: 0, summary: 'Colorado offers veteran hunting and fishing licenses and state-park access rules. Confirm with Colorado Parks and Wildlife.' },
     education: { minRating: 0, summary: 'Colorado has education benefits for eligible veterans and dependents. Confirm with the Division of Veterans Affairs.' },
@@ -100,7 +100,7 @@ export const STATES = [
   row('CT', 'Connecticut', 'Connecticut Department of Veterans Affairs', 'https://portal.ct.gov/dva', {
     militaryRetirement: 'exempt',
     militaryNote: 'Connecticut does not tax military retirement pay.',
-    property: { minRating: 0, requiresPT: false, tdiuOk: false, summary: 'Connecticut towns offer veteran property-tax exemptions. Wartime service and a service-connected rating can both matter, and income limits may apply. Confirm with the town assessor.' },
+    property: { minRating: 0, requiresPT: false, tdiuOk: false, summary: 'Connecticut towns offer wartime and disabled veteran property-tax exemptions, plus a mandatory full dwelling exemption at 100% P&T under CGS 12-81(83) (Public Act 24-46), which towns may optionally extend to TDIU. Confirm with the town assessor.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T: full property-tax exemption on the dwelling under CGS 12-81(83) (municipalities may optionally extend to TDIU).' } },
     vehicles: { minRating: 0, summary: 'Connecticut issues veteran plates. Some wartime veterans may claim a motor-vehicle tax exemption. Confirm with the town.' },
     outdoors: { minRating: 0, summary: 'Connecticut offers veteran hunting and fishing licenses. Confirm with DEEP.' },
     education: { minRating: 0, summary: 'Connecticut has tuition waivers at public colleges for eligible wartime veterans. Confirm with the school and the Department of Veterans Affairs.' },
@@ -109,8 +109,8 @@ export const STATES = [
   }),
   row('DE', 'Delaware', 'Delaware Commission of Veterans Affairs', 'https://vets.delaware.gov', {
     militaryRetirement: 'partial',
-    militaryNote: 'Delaware may tax military retirement pay above a pension exclusion. Confirm with the Division of Revenue.',
-    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total service-connected rating may claim a school-tax credit on the primary residence. Other property taxes may still apply. Confirm with the county.' },
+    militaryNote: 'Delaware excludes up to $12,500 of military retirement pay. Confirm current pension exclusion rules with the Division of Revenue.',
+    property: { minRating: 100, requiresPT: true, tdiuOk: true, summary: 'A veteran with a 100% permanent and total rating, or P&T TDIU, who has held Delaware domicile for 3 years may claim a school-tax credit on the primary residence (apply by April 30; excludes county, municipal, and vo-tech taxes). Confirm with the county.' },
     vehicles: { minRating: 0, summary: 'Delaware issues veteran plates. Confirm fee rules with DMV.' },
     outdoors: { minRating: 0, summary: 'Delaware offers veteran hunting and fishing licenses. Confirm with DNREC.' },
     education: { minRating: 0, summary: 'Delaware has education benefits for eligible veterans and dependents.' },
@@ -120,7 +120,7 @@ export const STATES = [
   row('DC', 'Washington, D.C.', 'Mayor’s Office of Veterans Affairs', 'https://ova.dc.gov', {
     militaryRetirement: 'taxed',
     militaryNote: 'The District generally taxes military retirement pay. Confirm with the Office of Tax and Revenue.',
-    property: { minRating: 100, requiresPT: false, tdiuOk: true, summary: 'A veteran with a 100% service-connected rating, or paid at the 100% rate because of unemployability, may claim a homestead deduction. Income and ownership rules apply. Confirm with the Office of Tax and Revenue.' },
+    property: { minRating: 100, requiresPT: false, tdiuOk: true, summary: 'A veteran with a 100% service-connected rating, or paid at the 100% rate because of TDIU, may claim a $445,000 homestead deduction. For tax year 2027 (beginning Oct. 1, 2026), household federal AGI must be under $169,050. Confirm with the Office of Tax and Revenue.' },
     vehicles: { minRating: 0, summary: 'The District issues veteran plates. Confirm fee rules with DC DMV.' },
     outdoors: { minRating: 0, summary: 'District hunting and fishing licenses follow DC rules. Confirm with the Department of Energy and Environment.' },
     education: { minRating: 0, summary: 'The District has education resources for veterans. Confirm current tuition help with the Mayor’s Office of Veterans Affairs.' },
@@ -130,8 +130,8 @@ export const STATES = [
   row('FL', 'Florida', 'Florida Department of Veterans’ Affairs', 'https://www.floridavets.org', {
     militaryRetirement: 'none',
     militaryNote: 'Florida has no state personal income tax.',
-    property: { minRating: 10, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 10% or higher service-connected rating may claim a homestead discount. A 100% permanent and total rating can exempt the homestead from property tax. Confirm with the county property appraiser.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T: the homestead may be fully exempt from property tax.' } },
-    vehicles: { minRating: 0, summary: 'Florida issues veteran plates. A 100% rating or certain mobility ratings can waive some vehicle fees. Confirm with the tax collector.' },
+    property: { minRating: 10, requiresPT: false, tdiuOk: false, summary: 'A veteran rated 10% or higher may claim a $5,000 homestead exemption (F.S. 196.24); veterans 65+ with a combat-related disability get a discount matching their rating percentage (F.S. 196.082); and 100% P&T veterans get a full homestead exemption (F.S. 196.081). Florida’s Nov. 2026 Amendment 3 did not change veteran exemptions. Confirm with the county property appraiser.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T: the homestead may be fully exempt from property tax.' } },
+    vehicles: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'Florida issues veteran plates. Veterans with a 100% permanent and total rating qualify for a free driver license or ID (F.S. 322.21(7)) and one free Disabled Veteran license plate (F.S. 320.084). Confirm fees with the county tax collector.' },
     outdoors: { minRating: 0, summary: 'Florida offers free or reduced hunting, fishing, and state-park benefits for some disabled veterans. Confirm with FWC and Florida State Parks.' },
     education: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'Florida has a scholarship for spouses and dependent children of veterans who are 100% permanent and total, or who died from a service-connected cause. Confirm with the Department of Education.' },
     homes: { summary: 'Florida operates state veterans nursing homes.' },
@@ -139,8 +139,8 @@ export const STATES = [
   }),
   row('GA', 'Georgia', 'Georgia Department of Veterans Service', 'https://veterans.georgia.gov', {
     militaryRetirement: 'partial',
-    militaryNote: 'Georgia may tax military retirement pay above an age-based exclusion. Confirm with the Department of Revenue.',
-    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 100% service-connected total rating may claim a homestead exemption on part of the home’s value. The indexed amount changes. Confirm with the county tax commissioner.' },
+    militaryNote: 'Georgia excludes up to $17,500 of military retirement pay under age 62 (plus another $17,500 with more than $17,500 in Georgia earned income), up to $35,000 at ages 62–64, and up to $65,000 at age 65 and older. Confirm with the Department of Revenue.',
+    property: { minRating: 100, requiresPT: false, tdiuOk: true, summary: 'A veteran rated 100% totally disabled, or paid at the 100% rate due to TDIU, may claim an indexed homestead exemption ($126,526 for 2026 under O.C.G.A. 48-5-48). Confirm with the county tax commissioner.' },
     vehicles: { minRating: 0, summary: 'Georgia issues veteran plates. Some permanently disabled veterans may skip vehicle property tax. Confirm with the county tag office.' },
     outdoors: { minRating: 0, summary: 'Georgia offers veteran hunting and fishing licenses. Confirm with the Department of Natural Resources.' },
     education: { minRating: 0, summary: 'Georgia has education benefits for eligible veterans and dependents.' },
@@ -150,7 +150,7 @@ export const STATES = [
   row('HI', 'Hawaii', 'Hawaii Office of Veterans’ Services', 'https://dod.hawaii.gov/ovs', {
     militaryRetirement: 'exempt',
     militaryNote: 'Hawaii does not tax military retirement pay.',
-    property: { minRating: 70, requiresPT: false, tdiuOk: false, summary: 'Hawaii property-tax exemptions are set by each county. Totally disabled veterans often qualify for a broad homestead exemption. Some counties start at a lower rating. Confirm with the county real-property tax office.' },
+    property: { minRating: 70, requiresPT: false, tdiuOk: false, summary: 'Hawaii property-tax exemptions are set by each county. Honolulu, Maui, Kauai, and Hawaii County exempt 100% totally disabled veterans, and Hawaii County also offers partial exemptions starting at 70%. Confirm with the county real-property tax office.' },
     vehicles: { minRating: 0, summary: 'Hawaii issues veteran plates. Totally disabled veterans with a VA-subsidized vehicle may skip some taxes. Confirm with the county.' },
     outdoors: { minRating: 0, summary: 'Hawaii hunting and fishing licenses follow state and county rules. Confirm with DLNR.' },
     education: { minRating: 0, summary: 'Hawaii has education benefits for eligible veterans. Confirm with the Office of Veterans’ Services.' },
@@ -160,7 +160,7 @@ export const STATES = [
   row('ID', 'Idaho', 'Idaho Division of Veterans Services', 'https://veterans.idaho.gov', {
     militaryRetirement: 'partial',
     militaryNote: 'Idaho may tax military retirement pay. A partial exclusion can apply based on age, disability, and other retirement income. Confirm with the State Tax Commission.',
-    property: { minRating: 10, requiresPT: false, tdiuOk: false, summary: 'A veteran with a service-connected rating may qualify for a property-tax reduction if income and residency rules are met. A 100% rating has a higher reduction. Confirm with the county assessor.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T: a larger property-tax reduction may apply.' } },
+    property: { minRating: 10, requiresPT: false, tdiuOk: true, summary: 'Idaho offers an income-based property-tax reduction for disabled veterans, plus a separate $1,500 property-tax benefit (or actual taxes if less, no income limit, home + up to 1 acre) for veterans rated 100% or paid at 100% due to TDIU. Confirm with the county assessor.', higher: { minRating: 100, requiresPT: false, summary: 'Unlocks at 100% or TDIU: up to $1,500 property-tax reduction on the home and up to 1 acre with no income limit.' } },
     vehicles: { minRating: 0, summary: 'Idaho issues veteran plates. Confirm fee rules with the county DMV.' },
     outdoors: { minRating: 0, summary: 'Idaho offers veteran hunting and fishing licenses. Confirm with Idaho Fish and Game.' },
     education: { minRating: 0, summary: 'Idaho has education benefits for eligible veterans and dependents.' },
@@ -170,7 +170,7 @@ export const STATES = [
   row('IL', 'Illinois', 'Illinois Department of Veterans’ Affairs', 'https://veterans.illinois.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Illinois does not tax military retirement pay.',
-    property: { minRating: 30, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 30% or higher service-connected rating may claim a homestead exemption. At 70% or higher, the homestead may be fully exempt. Property-value rules can apply. Confirm with the county assessor.', higher: { minRating: 70, summary: 'Unlocks at 70%: the homestead may be exempt from property tax.' } },
+    property: { minRating: 30, requiresPT: false, tdiuOk: true, summary: 'Illinois’s Standard Homestead Exemption for Veterans with Disabilities (SHEVD) reduces equalized assessed value by $2,500 at 30–49% and $5,000 at 50–69%; at 70% or higher (including TDIU), the first $250,000 of equalized assessed value is exempt (100% P&T skips annual renewal). Confirm with the county assessor.', higher: { minRating: 70, summary: 'Unlocks at 70% or TDIU: the first $250,000 of equalized assessed value is exempt.' } },
     vehicles: { minRating: 0, summary: 'Illinois issues veteran plates. Confirm fee rules with the Secretary of State.' },
     outdoors: { minRating: 10, summary: 'Illinois offers free or reduced hunting and fishing licenses for some disabled veterans. Confirm with the Department of Natural Resources.' },
     education: { minRating: 0, summary: 'Illinois has the MIA/POW scholarship and other education benefits for eligible veterans and dependents.' },
@@ -180,7 +180,7 @@ export const STATES = [
   row('IN', 'Indiana', 'Indiana Department of Veterans Affairs', 'https://www.in.gov/dva', {
     militaryRetirement: 'exempt',
     militaryNote: 'Indiana does not tax military retirement pay.',
-    property: { minRating: 10, requiresPT: false, tdiuOk: false, summary: 'A wartime veteran with a 10% or higher service-connected rating may claim a property-tax deduction. A 100% rating, or age 62 with a lower rating, can add another deduction. Home-value rules can apply. Confirm with the county auditor.', higher: { minRating: 100, summary: 'Unlocks at 100%: an additional property-tax deduction may apply.' } },
+    property: { minRating: 10, requiresPT: false, tdiuOk: false, summary: 'For taxes paid in 2026, Indiana offers a $24,960 deduction (wartime, 10%+) and a $14,000 deduction (total disability or age 62 with 10%+). Starting with taxes paid in 2027, these become a $350 credit (wartime, 10%+), a $250 credit (90+ days service, age 62+, 10%+), and a new 100% full homestead deduction with no value cap for totally disabled veterans (90+ days service, 1-year IN residency; apply by Jan. 15). Confirm with the county auditor.', higher: { minRating: 100, summary: 'Unlocks at 100%: starting with taxes paid in 2027, a full 100% homestead deduction with no value cap (requires a new application by Jan. 15).' } },
     vehicles: { minRating: 0, summary: 'Indiana issues veteran plates. Confirm fee rules with the BMV.' },
     outdoors: { minRating: 0, summary: 'Indiana offers veteran hunting and fishing licenses. Confirm with DNR.' },
     education: { minRating: 0, summary: 'Indiana has tuition benefits for eligible children of certain disabled veterans. Confirm with the Department of Veterans Affairs.' },
@@ -190,7 +190,7 @@ export const STATES = [
   row('IA', 'Iowa', 'Iowa Department of Veterans Affairs', 'https://dva.iowa.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Iowa does not tax military retirement pay.',
-    property: { minRating: 0, requiresPT: false, tdiuOk: false, summary: 'Iowa has a homestead credit for qualifying veterans. A 100% permanent service-connected rating can cover the homestead tax. Confirm with the county assessor.', higher: { minRating: 100, requiresPermanent: true, summary: 'Unlocks at 100% permanent: a credit for the homestead tax may apply.' } },
+    property: { minRating: 0, requiresPT: false, tdiuOk: true, summary: 'Iowa offers a $4,000 military service property-tax exemption for eligible veterans, and a full 100% Disabled Veteran Homestead Tax Credit for veterans rated 100% permanent or P&T TDIU compensated at the 100% rate (Iowa Code 425.15). Confirm with the county assessor.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T or P&T TDIU: full 100% Disabled Veteran Homestead Tax Credit.' } },
     vehicles: { minRating: 0, summary: 'Iowa issues veteran plates. Confirm fee rules with the county treasurer.' },
     outdoors: { minRating: 0, summary: 'Iowa offers veteran hunting and fishing licenses. Confirm with DNR.' },
     education: { minRating: 0, summary: 'Iowa has education benefits for eligible veterans and dependents.' },
@@ -200,7 +200,7 @@ export const STATES = [
   row('KS', 'Kansas', 'Kansas Office of Veterans Services', 'https://www.kovs.ks.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Kansas does not tax military retirement pay.',
-    property: { minRating: 50, requiresPT: false, requiresPermanent: true, tdiuOk: false, summary: 'A veteran with a 50% or higher permanent service-connected rating may claim a homestead refund. Income and home-value limits apply. Confirm with the county clerk.' },
+    property: { minRating: 50, requiresPT: false, requiresPermanent: true, tdiuOk: true, summary: 'A veteran with a 50% or higher permanent service-connected rating (including TDIU) may claim the Kansas K-40SVR property-tax refund, which freezes property taxes at a base-year amount subject to income and home-value caps. Confirm with the Kansas Department of Revenue.' },
     vehicles: { minRating: 0, summary: 'Kansas issues veteran plates. Confirm fee rules with the county treasurer.' },
     outdoors: { minRating: 30, summary: 'Kansas offers free hunting and fishing licenses for some disabled veterans. Confirm with Wildlife and Parks.' },
     education: { minRating: 0, summary: 'Kansas has education benefits for eligible veterans and dependents.' },
@@ -209,8 +209,8 @@ export const STATES = [
   }),
   row('KY', 'Kentucky', 'Kentucky Department of Veterans Affairs', 'https://veterans.ky.gov', {
     militaryRetirement: 'partial',
-    militaryNote: 'Kentucky may tax military retirement pay above a pension exclusion. Pay for retirement before 1998 is treated differently. Confirm with the Department of Revenue.',
-    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 100% service-connected total rating may claim a homestead exemption that reduces assessed value. The indexed amount changes. Confirm with the PVA office.' },
+    militaryNote: 'Kentucky excludes up to $31,110 of military retirement pay (and fully exempts retirement earned from service before Jan. 1, 1998). Confirm with the Department of Revenue.',
+    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'A veteran rated totally disabled (or age 65+) may claim Kentucky’s biennial homestead exemption: $49,100 of assessed value for 2025–2026, increasing to $52,500 for 2027–2028. Confirm with the county PVA.' },
     vehicles: { minRating: 0, summary: 'Kentucky issues veteran plates. Confirm fee rules with the county clerk.' },
     outdoors: { minRating: 0, summary: 'Kentucky offers veteran hunting and fishing licenses. Confirm with Fish and Wildlife.' },
     education: { minRating: 0, summary: 'Kentucky has a tuition waiver for eligible dependents of certain disabled or deceased veterans.' },
@@ -220,7 +220,7 @@ export const STATES = [
   row('LA', 'Louisiana', 'Louisiana Department of Veterans Affairs', 'https://www.vetaffairs.la.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Louisiana does not tax military retirement pay.',
-    property: { minRating: 50, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 50% or higher service-connected rating may add a homestead exemption. At 100%, the homestead may be fully exempt from most ad valorem tax. Confirm with the parish assessor.', higher: { minRating: 100, summary: 'Unlocks at 100%: the homestead may be fully exempt from most property tax.' } },
+    property: { minRating: 50, requiresPT: false, tdiuOk: true, summary: 'On top of the $7,500 homestead exemption, Louisiana adds $2,500 of assessed value at 50–69% ($10,000 total) and $4,500 at 70–99% ($12,000 total); at 100% or TDIU, the homestead is fully exempt (La. Const. Art. VII § 21). A 2026 amendment lets surviving spouses transfer the exemption once. Confirm with the parish assessor.', higher: { minRating: 100, summary: 'Unlocks at 100% or TDIU: the homestead is fully exempt from most property tax.' } },
     vehicles: { minRating: 0, summary: 'Louisiana issues veteran plates. Confirm fee rules with OMV.' },
     outdoors: { minRating: 50, summary: 'Louisiana offers free hunting and fishing licenses for some disabled veterans. Confirm with Wildlife and Fisheries.' },
     education: { minRating: 0, summary: 'Louisiana has education benefits for eligible dependents of certain disabled veterans.' },
@@ -230,7 +230,7 @@ export const STATES = [
   row('ME', 'Maine', 'Maine Bureau of Veterans’ Services', 'https://www.maine.gov/veterans', {
     militaryRetirement: 'exempt',
     militaryNote: 'Maine does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 100% service-connected rating may claim a homestead exemption on part of the home’s value. Wartime veterans 62 or older may also qualify. Confirm with the town assessor.' },
+    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'Maine offers a $6,000 just-value homestead exemption for 100% disabled veterans or veterans age 62+. Starting April 1, 2027, Maine removes the wartime-only service requirement so peacetime veterans also qualify (36 M.R.S. § 653). Confirm with the town assessor.' },
     vehicles: { minRating: 100, summary: 'A totally disabled veteran receiving VA compensation may get free vehicle registration. Confirm with the Bureau of Veterans’ Services and BMV.' },
     outdoors: { minRating: 0, summary: 'Maine offers veteran hunting and fishing licenses. Confirm with Inland Fisheries and Wildlife.' },
     education: { minRating: 0, summary: 'Maine has tuition waivers for eligible dependents of certain veterans.' },
@@ -239,8 +239,8 @@ export const STATES = [
   }),
   row('MD', 'Maryland', 'Maryland Department of Veterans and Military Families', 'https://veterans.maryland.gov', {
     militaryRetirement: 'partial',
-    militaryNote: 'Maryland may tax military retirement pay above an age-based exclusion. Confirm with the Comptroller.',
-    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total service-connected rating may exempt the dwelling and surrounding yard from property tax. Confirm with the State Department of Assessments and Taxation.' },
+    militaryNote: 'Maryland excludes up to $12,500 of military retirement pay under age 55 and up to $20,000 at age 55 and older. Confirm with the Comptroller.',
+    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total service-connected rating may fully exempt the dwelling and surrounding yard from property tax with no income limit (Tax-Property § 7-208); transfers to an unremarried surviving spouse. Confirm with the State Department of Assessments and Taxation.' },
     vehicles: { minRating: 0, summary: 'Maryland issues veteran plates. Confirm fee rules with MVA.' },
     outdoors: { minRating: 0, summary: 'Maryland offers veteran hunting licenses. Confirm with DNR.' },
     education: { minRating: 0, summary: 'Maryland has education benefits for eligible veterans and dependents.' },
@@ -250,7 +250,7 @@ export const STATES = [
   row('MA', 'Massachusetts', 'Massachusetts Executive Office of Veterans Services', 'https://www.mass.gov/orgs/executive-office-of-veterans-services', {
     militaryRetirement: 'exempt',
     militaryNote: 'Massachusetts does not tax military retirement pay.',
-    property: { minRating: 10, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 10% or higher service-connected rating may claim a local property-tax exemption on the domicile. The amount depends on the rating and the city or town. Confirm with the local assessor.', higher: { minRating: 100, summary: 'Unlocks at 100%: a larger local exemption, and in some cases a full exemption for certain severe disabilities, may apply.' } },
+    property: { minRating: 10, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 10% or higher service-connected rating may claim a Clause 22 local property-tax exemption starting at $400, with higher tiers up to full exemption for certain severe disabilities. Under the HERO Act, municipalities may double exemptions and index them to inflation. Confirm with the local assessor.', higher: { minRating: 100, summary: 'Unlocks at 100%: a larger local exemption, and in some cases a full exemption for certain severe disabilities, may apply.' } },
     vehicles: { minRating: 100, tdiuOk: true, summary: 'A veteran with a 100% rating, or unemployability paid at that rate, may skip excise tax on one vehicle with DV plates. Confirm with the RMV and the city.' },
     outdoors: { minRating: 0, summary: 'Massachusetts offers free hunting and fishing licenses for some disabled veterans. Confirm with MassWildlife.' },
     education: { minRating: 0, summary: 'Massachusetts has tuition waivers at public colleges for eligible veterans. Confirm with the school.' },
@@ -260,7 +260,7 @@ export const STATES = [
   row('MI', 'Michigan', 'Michigan Veterans Affairs Agency', 'https://www.michigan.gov/mvaa', {
     militaryRetirement: 'exempt',
     militaryNote: 'Michigan does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: true, tdiuOk: true, summary: 'A veteran with a 100% permanent and total rating, or unemployability paid at the 100% rate, may exempt the homestead from property tax. Confirm with the local assessor.' },
+    property: { minRating: 100, requiresPT: true, tdiuOk: true, summary: 'A veteran with a 100% permanent and total rating, individually unemployable (TDIU), or receiving VA specially adapted housing assistance may fully exempt the homestead from property tax (MCL 211.7b). Confirm with the local assessor.' },
     vehicles: { minRating: 0, summary: 'Michigan issues veteran plates. Confirm fee rules with the Secretary of State.' },
     outdoors: { minRating: 0, summary: 'Michigan offers veteran hunting and fishing licenses. Confirm with DNR.' },
     education: { minRating: 0, summary: 'Michigan has education benefits for eligible dependents of certain veterans.' },
@@ -270,7 +270,7 @@ export const STATES = [
   row('MN', 'Minnesota', 'Minnesota Department of Veterans Affairs', 'https://mn.gov/mdva', {
     militaryRetirement: 'exempt',
     militaryNote: 'Minnesota does not tax military retirement pay.',
-    property: { minRating: 70, requiresPT: false, tdiuOk: false, summary: 'Minnesota excludes part of a homestead’s market value for veterans with a service-connected disability. A 100% permanent and total rating is the higher exclusion. Confirm with the county assessor.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T: a larger market-value exclusion may apply.' } },
+    property: { minRating: 70, requiresPT: false, tdiuOk: true, summary: 'Minnesota’s Market Value Exclusion removes $150,000 of homestead market value at a 70%+ service-connected rating and $300,000 at 100% P&T or P&T TDIU. Confirm with the county assessor.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T or P&T TDIU: $300,000 homestead market-value exclusion.' } },
     vehicles: { minRating: 0, summary: 'Minnesota issues veteran plates. Some disabled veterans may qualify for registration or sales-tax relief. Confirm with DVS.' },
     outdoors: { minRating: 0, summary: 'Minnesota offers veteran hunting and fishing licenses. Confirm with DNR.' },
     education: { minRating: 0, summary: 'Minnesota has education benefits for eligible veterans and dependents.' },
@@ -280,7 +280,7 @@ export const STATES = [
   row('MS', 'Mississippi', 'Mississippi Veterans Affairs', 'https://www.msva.ms.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Mississippi does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 100% service-connected total rating may exempt the homestead from property tax. Confirm with the county tax assessor.' },
+    property: { minRating: 100, requiresPT: false, tdiuOk: true, summary: 'A veteran with a 100% service-connected rating or TDIU is fully exempt from property tax on the homestead (apply Jan. 1–Apr. 1; one-time filing unless status changes). Confirm with the county tax assessor.' },
     vehicles: { minRating: 0, summary: 'Mississippi issues veteran plates. Confirm fee rules with the county tax collector.' },
     outdoors: { minRating: 0, summary: 'Mississippi offers veteran hunting and fishing licenses. Confirm with MDWFP.' },
     education: { minRating: 0, summary: 'Mississippi has education benefits for eligible dependents of certain veterans.' },
@@ -290,7 +290,7 @@ export const STATES = [
   row('MO', 'Missouri', 'Missouri Veterans Commission', 'https://mvc.dps.mo.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Missouri does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'Missouri offers a property-tax credit for certain 100% service-connected veterans, based on taxes paid and income. Former POWs with a total rating may have a full homestead exemption. Confirm with the Department of Revenue.' },
+    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'Missouri offers the MO-PTC property-tax credit (up to $1,100 for homeowners or $750 for renters, subject to income limits) for 100% disabled veterans, plus a full homestead exemption for 100% former POWs. Confirm with the Department of Revenue.' },
     vehicles: { minRating: 0, summary: 'Missouri issues veteran plates. Confirm fee rules with the Department of Revenue.' },
     outdoors: { minRating: 0, summary: 'Missouri offers veteran hunting and fishing licenses. Confirm with the Department of Conservation.' },
     education: { minRating: 0, summary: 'Missouri has education benefits for eligible dependents of certain veterans.' },
@@ -300,7 +300,7 @@ export const STATES = [
   row('MT', 'Montana', 'Montana Veteran Affairs Division', 'https://veterans.mt.gov', {
     militaryRetirement: 'partial',
     militaryNote: 'Montana may tax military retirement pay. A working-retiree exclusion can apply in some cases. Confirm with the Department of Revenue.',
-    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 100% service-connected rating may reduce the property-tax rate on the home. The reduction depends on income and marital status. Confirm with the Department of Revenue.' },
+    property: { minRating: 100, requiresPT: false, tdiuOk: true, summary: 'Under the Montana Disabled Veterans (MDV) Assistance Program, a veteran with a 100% rating or paid at the 100% rate due to TDIU may reduce the property-tax rate on the home by 50%–100% depending on income and marital status. Confirm with the Department of Revenue.' },
     vehicles: { minRating: 0, summary: 'Montana issues veteran plates. Confirm fee rules with the county treasurer.' },
     outdoors: { minRating: 0, summary: 'Montana offers veteran hunting and fishing licenses. Confirm with Fish, Wildlife and Parks.' },
     education: { minRating: 0, summary: 'Montana has education benefits for eligible veterans and dependents.' },
@@ -310,7 +310,7 @@ export const STATES = [
   row('NE', 'Nebraska', 'Nebraska Department of Veterans’ Affairs', 'https://veterans.nebraska.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Nebraska does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: false, requiresPermanent: true, tdiuOk: true, summary: 'A veteran with a 100% permanent service-connected rating, or a 100% individual-unemployability rating, may exempt the homestead. Confirm with the county assessor.' },
+    property: { minRating: 100, requiresPT: false, requiresPermanent: true, tdiuOk: true, summary: 'Under Neb. Rev. Stat. 77-3506, a veteran with a 100% permanent service-connected rating or TDIU (38 C.F.R. 4.16) may fully exempt the homestead with no income test (Category 4V); a separate category covers 100% temporary ratings. Confirm with the county assessor.' },
     vehicles: { minRating: 0, summary: 'Nebraska issues veteran plates. Confirm fee rules with the county treasurer.' },
     outdoors: { minRating: 0, summary: 'Nebraska offers veteran hunting and fishing licenses. Confirm with Game and Parks.' },
     education: { minRating: 0, summary: 'Nebraska has tuition waivers for eligible dependents of certain veterans.' },
@@ -320,7 +320,7 @@ export const STATES = [
   row('NV', 'Nevada', 'Nevada Department of Veterans Services', 'https://veterans.nv.gov', {
     militaryRetirement: 'none',
     militaryNote: 'Nevada has no state personal income tax.',
-    property: { minRating: 60, requiresPT: false, tdiuOk: false, summary: 'Nevada has a disabled-veteran property-tax exemption that steps up at 60%, 80%, and 100%. The assessed-value amount is adjusted each year. Confirm with the county assessor.', higher: { minRating: 80, summary: 'Unlocks at 80%: a higher exemption tier. 100% is the top tier.' } },
+    property: { minRating: 60, requiresPT: false, tdiuOk: true, summary: 'Nevada’s disabled-veteran property-tax exemption (NRS 361.091) steps up at 60–79%, 80–99%, and 100% permanent service-connected disability (TDIU qualifies), with assessed-value amounts indexed each year. Confirm with the county assessor.', higher: { minRating: 80, summary: 'Unlocks at 80%: a higher exemption tier. 100% is the top tier.' } },
     vehicles: { minRating: 60, summary: 'A wartime veteran or a veteran with a 60% or higher permanent rating may claim a vehicle or property exemption. Confirm with the county assessor.' },
     outdoors: { minRating: 0, summary: 'Nevada offers veteran hunting and fishing licenses. Confirm with NDOW.' },
     education: { minRating: 0, summary: 'Nevada has education benefits for eligible veterans and dependents.' },
@@ -329,8 +329,8 @@ export const STATES = [
   }),
   row('NH', 'New Hampshire', 'New Hampshire Department of Military Affairs and Veterans Services', 'https://www.nhveterans.nh.gov', {
     militaryRetirement: 'none',
-    militaryNote: 'New Hampshire does not tax wages or pensions.',
-    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total rating may claim a property-tax credit. Towns may adopt a higher credit. Certain severe disabilities with a VA-adapted home can mean a full exemption. Confirm with the town.' },
+    militaryNote: 'New Hampshire has no personal income tax on wages, pensions, or retirement pay (the Interest & Dividends tax ended Jan. 1, 2025).',
+    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'Under RSA 72:35, a veteran with a 100% permanent and total rating may claim a $700 standard property-tax credit (towns may adopt up to $4,000), and certain severe disabilities with a VA-adapted home qualify for a full exemption. Confirm with the town.' },
     vehicles: { minRating: 0, summary: 'New Hampshire issues veteran plates. Confirm fee rules with DMV.' },
     outdoors: { minRating: 0, summary: 'New Hampshire offers veteran hunting and fishing licenses. Confirm with Fish and Game.' },
     education: { minRating: 0, summary: 'New Hampshire has education benefits for eligible dependents of certain veterans.' },
@@ -340,7 +340,7 @@ export const STATES = [
   row('NJ', 'New Jersey', 'New Jersey Department of Veterans Affairs', 'https://www.nj.gov/dva', {
     militaryRetirement: 'exempt',
     militaryNote: 'New Jersey does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: false, requiresPermanent: true, tdiuOk: false, summary: 'A veteran with a 100% permanent service-connected rating may exempt the dwelling and lot from property tax. Confirm with the municipal tax assessor.' },
+    property: { minRating: 100, requiresPT: false, requiresPermanent: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total service-connected disability may fully exempt the dwelling and lot from property tax (a temporary 100% rating for hospitalization or surgery does not qualify). Confirm with the municipal tax assessor.' },
     vehicles: { minRating: 0, summary: 'New Jersey issues veteran plates. Confirm fee rules with MVC.' },
     outdoors: { minRating: 0, summary: 'New Jersey offers free hunting and fishing licenses for some disabled veterans. Confirm with Fish and Wildlife.' },
     education: { minRating: 0, summary: 'New Jersey has tuition aid for eligible dependents of certain veterans.' },
@@ -349,8 +349,8 @@ export const STATES = [
   }),
   row('NM', 'New Mexico', 'New Mexico Department of Veterans’ Services', 'https://www.dvs.nm.gov', {
     militaryRetirement: 'partial',
-    militaryNote: 'New Mexico may tax military retirement pay above a per-retiree exclusion. Confirm with Taxation and Revenue.',
-    property: { minRating: 0, requiresPT: false, tdiuOk: false, summary: 'New Mexico has a veteran property-tax exemption on part of the home’s value. A 100% permanent and total rating can exempt the primary residence. Confirm with the county assessor.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T: the primary residence may be fully exempt.' } },
+    militaryNote: 'New Mexico excludes up to $30,000 of military retirement pay per retiree. Confirm with Taxation and Revenue.',
+    property: { minRating: 0, requiresPT: false, tdiuOk: false, summary: 'Under HB 47 (2025) and HB 285 (2026, effective immediately), New Mexico increased the regular veteran exemption to $10,000 (indexed) and added a proportional disabled-veteran exemption equal to the veteran’s VA disability percentage (10%–100%) on the primary residence, with a full exemption at 100% P&T. Confirm with the county assessor.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T: the primary residence may be fully exempt.' } },
     vehicles: { minRating: 0, summary: 'New Mexico issues veteran plates. Some limb-loss ratings can exempt vehicle excise tax. Confirm with MVD.' },
     outdoors: { minRating: 0, summary: 'New Mexico offers free or reduced hunting and fishing licenses for some disabled veterans. Confirm with Game and Fish.' },
     education: { minRating: 0, summary: 'New Mexico has education benefits for eligible veterans and dependents.' },
@@ -360,7 +360,7 @@ export const STATES = [
   row('NY', 'New York', 'New York State Division of Veterans’ Services', 'https://veterans.ny.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'New York does not tax military retirement pay.',
-    property: { minRating: 0, requiresPT: false, tdiuOk: false, summary: 'New York veteran property-tax exemptions are mostly a local option: Alternative Veterans, Cold War Veterans, and Eligible Funds. A disability add-on can apply. Confirm with the local assessor. A 100% permanent and total rating may qualify for a local full exemption where the locality adopted it.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T: some localities offer a full exemption. It is not automatic statewide.' } },
+    property: { minRating: 0, requiresPT: false, tdiuOk: false, summary: 'New York offers local-option Alternative, Cold War, and Eligible Funds veteran exemptions with disability add-ons. Under S1183/A74 (signed Dec. 2025, adopted by NYC in 2026), localities may also grant a 100% full property-tax exemption to 100% P&T disabled veterans. Confirm with the local assessor.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T: some localities offer a full exemption. It is not automatic statewide.' } },
     vehicles: { minRating: 0, summary: 'New York issues veteran plates. Confirm fee rules with DMV.' },
     outdoors: { minRating: 40, summary: 'New York offers free hunting and fishing licenses for some disabled veterans. Confirm with DEC.' },
     education: { minRating: 0, summary: 'New York has tuition benefits for eligible veterans and dependents, including the Veterans Tuition Awards program.' },
@@ -369,18 +369,18 @@ export const STATES = [
   }),
   row('NC', 'North Carolina', 'North Carolina Department of Military and Veterans Affairs', 'https://www.milvets.nc.gov', {
     militaryRetirement: 'partial',
-    militaryNote: 'North Carolina does not tax military retirement pay if the veteran served 20 years or was medically retired. Other cases can be taxed. Confirm with the Department of Revenue.',
-    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total service-connected rating may exclude part of the home’s assessed value. Confirm with the county assessor.' },
-    vehicles: { minRating: 0, summary: 'North Carolina issues veteran plates. A VA-adapted vehicle may skip highway tax. Confirm with NCDMV.' },
-    outdoors: { minRating: 0, summary: 'North Carolina offers veteran hunting and fishing licenses. Confirm with the Wildlife Resources Commission.' },
+    militaryNote: 'North Carolina does not tax military retirement pay for veterans with 20+ years of service or a Chapter 61 medical retirement, and Survivor Benefit Plan (SBP) payments are also exempt. Other cases may be taxed. Confirm with the Department of Revenue.',
+    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total service-connected rating may exclude the first $45,000 of the home’s appraised value from property tax with no age or income cap (file Form AV-9 with NCDVA-9 by June 1). Confirm with the county assessor.' },
+    vehicles: { minRating: 0, summary: 'North Carolina issues veteran plates. Veterans rated 100% or TDIU can get a free Disabled Veteran plate and free annual registration on one car and one motorcycle up to 6,000 pounds, and VA-adapted vehicles are exempt from vehicle property tax and highway use tax. Confirm with NCDMV and the county.' },
+    outdoors: { minRating: 0, summary: 'North Carolina offers a free NC State Parks Annual Pass for veterans with any VA service-connected disability rating, and a $15 lifetime hunting and inland fishing license for residents rated 50% or higher. Confirm with NC State Parks and the Wildlife Resources Commission.' },
     education: { minRating: 0, summary: 'North Carolina has scholarship programs for eligible children of certain veterans.' },
-    homes: { summary: 'North Carolina operates state veterans homes.' },
+    homes: { summary: 'North Carolina operates 4 open state veterans homes (the Fayetteville home closed in 2024).' },
     employment: { summary: 'North Carolina gives veterans preference in state hiring.' },
   }),
   row('ND', 'North Dakota', 'North Dakota Department of Veterans Affairs', 'https://www.veterans.nd.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'North Dakota does not tax military retirement pay.',
-    property: { minRating: 50, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 50% or higher service-connected rating may claim a property-tax credit that scales with the rating. Confirm with the county.' },
+    property: { minRating: 50, requiresPT: false, tdiuOk: true, summary: 'A veteran with a 50% or higher service-connected rating may claim a property-tax credit on the first $9,000 of taxable valuation scaled by disability percentage, with 100% or TDIU receiving the full credit (N.D.C.C. 57-02-08.8). Confirm with the county.' },
     vehicles: { minRating: 100, summary: 'A veteran with a 100% service-connected rating may exempt vehicles from certain fees. Confirm with the Department of Transportation.' },
     outdoors: { minRating: 0, summary: 'North Dakota offers veteran hunting and fishing licenses. Confirm with Game and Fish.' },
     education: { minRating: 0, summary: 'North Dakota has education benefits for eligible dependents of certain veterans.' },
@@ -390,9 +390,9 @@ export const STATES = [
   row('OH', 'Ohio', 'Ohio Department of Veterans Services', 'https://dvs.ohio.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Ohio does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 100% service-connected rating may claim a homestead exemption on part of the home’s value. Confirm with the county auditor.' },
+    property: { minRating: 100, requiresPT: false, tdiuOk: true, summary: 'A veteran with a 100% service-connected rating or TDIU (ORC 323.151(F), 323.152) may claim Ohio’s disabled veteran homestead exemption — $59,400 of market value for tax year 2026 with no income limit, covering the home and up to 1 acre. Confirm with the county auditor.' },
     vehicles: { minRating: 0, summary: 'Ohio issues veteran plates. Confirm fee rules with the BMV.' },
-    outdoors: { minRating: 0, summary: 'Ohio offers free hunting and fishing licenses for some disabled veterans. Confirm with the Division of Wildlife.' },
+    outdoors: { minRating: 0, summary: 'Ohio offers free hunting and fishing licenses for eligible disabled veterans, plus a 25% year-round discount at Ohio State Parks for veterans and active-duty military (SB 233, Nov. 2026). Confirm with ODNR.' },
     education: { minRating: 0, summary: 'Ohio has education benefits for eligible dependents of certain veterans.' },
     homes: { summary: 'Ohio operates state veterans homes.' },
     employment: { summary: 'Ohio gives veterans preference in state hiring.' },
@@ -400,18 +400,18 @@ export const STATES = [
   row('OK', 'Oklahoma', 'Oklahoma Department of Veterans Affairs', 'https://oklahoma.gov/veterans', {
     militaryRetirement: 'exempt',
     militaryNote: 'Oklahoma does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: false, requiresPermanent: true, tdiuOk: false, summary: 'A veteran with a 100% permanent service-connected rating may exempt the homestead from property tax. Confirm with the county assessor.' },
+    property: { minRating: 100, requiresPT: false, requiresPermanent: true, tdiuOk: true, summary: 'A veteran with a 100% permanent service-connected rating or TDIU may fully exempt the homestead from property tax. Confirm with the county assessor.' },
     vehicles: { minRating: 0, summary: 'Oklahoma issues veteran plates. Confirm fee rules with Service Oklahoma.' },
     outdoors: { minRating: 60, summary: 'Oklahoma offers free hunting and fishing licenses for some disabled veterans. Confirm with the Wildlife Department.' },
     education: { minRating: 0, summary: 'Oklahoma has education benefits for eligible dependents of certain veterans.' },
     homes: { summary: 'Oklahoma operates state veterans homes.' },
     employment: { summary: 'Oklahoma gives veterans preference in state hiring.' },
-    extra: { minRating: 100, requiresPT: true, category: 'income-tax', title: 'Sales-tax exemption', summary: 'A veteran with a 100% permanent rating who is on the Oklahoma Veterans Registry may be exempt from state sales tax. Confirm with the Tax Commission.' },
+    extra: { minRating: 100, requiresPT: true, category: 'income-tax', title: 'Sales-tax exemption', summary: 'A veteran with a 100% permanent rating or TDIU who is on the Oklahoma Veterans Registry may skip state sales tax on up to $25,000 in purchases per year. Confirm with the Tax Commission.', tdiuOk: true },
   }),
   row('OR', 'Oregon', 'Oregon Department of Veterans’ Affairs', 'https://www.oregon.gov/odva', {
     militaryRetirement: 'partial',
     militaryNote: 'Oregon generally taxes military retirement pay, except the share for service before October 1, 1991. Confirm with the Department of Revenue.',
-    property: { minRating: 40, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 40% or higher service-connected rating may exempt part of the homestead’s assessed value. The indexed amount changes. Confirm with the county assessor.' },
+    property: { minRating: 40, requiresPT: false, tdiuOk: true, summary: 'A veteran with a 40% or higher service-connected rating (including TDIU) may exempt an indexed portion of the homestead’s assessed value ($32,512 for 2026–27; $27,092 for qualifying wartime/non-service-connected veterans). Confirm with the county assessor.' },
     vehicles: { minRating: 0, summary: 'Oregon issues veteran plates. Confirm fee rules with DMV.' },
     outdoors: { minRating: 25, summary: 'Oregon offers free hunting and fishing licenses for some disabled veterans. Confirm with ODFW.' },
     education: { minRating: 0, summary: 'Oregon has education benefits for eligible veterans and dependents.' },
@@ -421,7 +421,7 @@ export const STATES = [
   row('PA', 'Pennsylvania', 'Pennsylvania Department of Military and Veterans Affairs', 'https://www.pa.gov/agencies/dmva', {
     militaryRetirement: 'exempt',
     militaryNote: 'Pennsylvania does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'A wartime veteran with a 100% permanent or total rating may exempt the home from real-estate tax if income is under the state limit. Confirm with the county and DMVA.' },
+    property: { minRating: 100, requiresPT: false, tdiuOk: true, summary: 'A wartime veteran with a 100% permanent and total rating or TDIU may fully exempt the home from real-estate tax under PA DMVA RETX if financial need is met (need is presumed at household income of $114,637 or less). Confirm with the county and DMVA.' },
     vehicles: { minRating: 0, summary: 'Pennsylvania issues veteran plates. Confirm fee rules with PennDOT.' },
     outdoors: { minRating: 0, summary: 'Pennsylvania offers veteran hunting and fishing licenses. Confirm with the Game Commission and Fish and Boat Commission.' },
     education: { minRating: 0, summary: 'Pennsylvania has education benefits for eligible dependents of certain veterans.' },
@@ -431,7 +431,7 @@ export const STATES = [
   row('RI', 'Rhode Island', 'Rhode Island Office of Veterans Services', 'https://vets.ri.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Rhode Island does not tax military retirement pay.',
-    property: { minRating: 0, requiresPT: false, tdiuOk: false, summary: 'Rhode Island property-tax exemptions are set by each city and town. Many municipalities offer a larger exemption for a 100% service-connected rating. Confirm with the local assessor.', higher: { minRating: 100, summary: 'Unlocks at 100%: many cities and towns offer a larger local exemption.' } },
+    property: { minRating: 0, requiresPT: false, tdiuOk: false, summary: 'Rhode Island sets a statutory baseline under R.I. Gen. Laws 44-3-4 ($1,000 standard veteran; $10,000 VA-rated totally disabled), and cities and towns may adopt higher amounts by ordinance. Confirm with the local assessor.', higher: { minRating: 100, summary: 'Unlocks at 100%: many cities and towns offer a larger local exemption.' } },
     vehicles: { minRating: 0, summary: 'Rhode Island issues veteran plates. Confirm fee rules with the DMV.' },
     outdoors: { minRating: 0, summary: 'Rhode Island offers veteran hunting and fishing licenses. Confirm with DEM.' },
     education: { minRating: 0, summary: 'Rhode Island has education benefits for eligible dependents of certain veterans.' },
@@ -441,8 +441,8 @@ export const STATES = [
   row('SC', 'South Carolina', 'South Carolina Department of Veterans’ Affairs', 'https://scdva.sc.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'South Carolina does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total service-connected rating may exempt the home and a limited amount of surrounding land. Confirm with the county auditor.' },
-    vehicles: { minRating: 100, summary: 'A totally disabled veteran may exempt vehicles from property tax. Confirm with the county.' },
+    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total service-connected rating may fully exempt the home and up to 5 acres from property tax (S.C. Code 12-37-220). Confirm with the county auditor.' },
+    vehicles: { minRating: 100, summary: 'A 100% permanently and totally disabled veteran may exempt up to 2 personal vehicles from property tax. Confirm with the county.' },
     outdoors: { minRating: 0, summary: 'South Carolina offers veteran hunting and fishing licenses. Confirm with DNR.' },
     education: { minRating: 0, summary: 'South Carolina has tuition help for eligible children of certain veterans.' },
     homes: { summary: 'South Carolina operates state veterans homes.' },
@@ -451,7 +451,7 @@ export const STATES = [
   row('SD', 'South Dakota', 'South Dakota Department of Veterans Affairs', 'https://www.sd.gov/sddva', {
     militaryRetirement: 'none',
     militaryNote: 'South Dakota has no state income tax.',
-    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total rating may exempt part of the home’s value. Confirm with the county director of equalization.' },
+    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total rating may exempt $200,000 of full-and-true value on the owner-occupied dwelling and up to 1 acre (SDCL 10-4-40). Confirm with the county director of equalization.' },
     vehicles: { minRating: 0, summary: 'South Dakota issues veteran plates. Confirm fee rules with the county treasurer.' },
     outdoors: { minRating: 0, summary: 'South Dakota offers veteran hunting and fishing licenses. Confirm with Game, Fish and Parks.' },
     education: { minRating: 0, summary: 'South Dakota has free tuition at state schools for eligible veterans. Confirm with the Board of Regents.' },
@@ -461,7 +461,7 @@ export const STATES = [
   row('TN', 'Tennessee', 'Tennessee Department of Veterans Services', 'https://www.tn.gov/veteran', {
     militaryRetirement: 'none',
     militaryNote: 'Tennessee does not tax wages or pensions.',
-    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total rating may claim property-tax relief on part of the home’s value. Confirm with the county trustee and the state comptroller.' },
+    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total rating may claim property-tax relief reimbursing taxes on the first $175,000 of full market value of the principal residence. Confirm with the county trustee and state comptroller.' },
     vehicles: { minRating: 100, summary: 'A veteran with a 100% rating may skip the vehicle privilege tax. Confirm with the county clerk.' },
     outdoors: { minRating: 30, summary: 'Tennessee offers free hunting and fishing licenses for some disabled veterans. Confirm with TWRA.' },
     education: { minRating: 0, summary: 'Tennessee has education benefits for eligible dependents of certain veterans.' },
@@ -471,7 +471,7 @@ export const STATES = [
   row('TX', 'Texas', 'Texas Veterans Commission', 'https://www.tvc.texas.gov', {
     militaryRetirement: 'none',
     militaryNote: 'Texas has no state personal income tax.',
-    property: { minRating: 10, requiresPT: false, tdiuOk: false, summary: 'Texas offers a disabled-veteran homestead exemption that steps up with the rating. A 100% rating can exempt the homestead’s total assessed value. Confirm with the county appraisal district.', higher: { minRating: 100, summary: 'Unlocks at 100%: the homestead may be fully exempt from property tax.' } },
+    property: { minRating: 10, requiresPT: false, tdiuOk: true, summary: 'Texas’s partial exemption (Tax Code 11.22) starts at 10% ($5,000 at 10–29%, $7,500 at 30–49%, $10,000 at 50–69%, $12,000 at 70–100%) and applies to any one property you own, not just the homestead. At 100% or TDIU paid at the 100% rate (Tax Code 11.131), the primary homestead is fully exempt; 2025 Prop 7 (effective Jan. 1, 2026) extends this to surviving spouses of veterans who died from a PACT Act condition. Confirm with the county appraisal district.', higher: { minRating: 100, summary: 'Unlocks at 100% or TDIU: the primary homestead is fully exempt from property tax (Tax Code 11.131).' } },
     vehicles: { minRating: 0, summary: 'Texas issues veteran plates. Some disabled veterans may qualify for fee or tax relief. Confirm with the county tax office.' },
     outdoors: { minRating: 50, summary: 'Texas offers free or reduced hunting and fishing licenses, and state-park benefits, for some disabled veterans. Confirm with Parks and Wildlife.' },
     education: { minRating: 0, summary: 'The Hazlewood Act can waive tuition at Texas public colleges for eligible veterans and, in some cases, dependents. Confirm with the Texas Veterans Commission.' },
@@ -481,7 +481,7 @@ export const STATES = [
   row('UT', 'Utah', 'Utah Department of Veterans and Military Affairs', 'https://veterans.utah.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Utah does not tax military retirement pay. The state uses a credit that cancels the tax on that pay.',
-    property: { minRating: 10, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 10% or higher service-connected rating may reduce the taxable value of the primary residence by the rating percentage, up to a state cap that changes. Confirm with the county.' },
+    property: { minRating: 10, requiresPT: false, tdiuOk: true, summary: 'A veteran with a 10% or higher service-connected rating may exempt primary-residence taxable value equal to the rating percentage times an indexed cap ($535,459 for 2026), with TDIU counted as 100% (Utah State Tax Commission Pub. 36). Confirm with the county.' },
     vehicles: { minRating: 0, summary: 'Utah issues veteran plates. Confirm fee rules with the DMV.' },
     outdoors: { minRating: 0, summary: 'Utah offers veteran hunting and fishing licenses. Confirm with the Division of Wildlife Resources.' },
     education: { minRating: 0, summary: 'Utah has education benefits for eligible veterans and dependents.' },
@@ -491,7 +491,7 @@ export const STATES = [
   row('VT', 'Vermont', 'Vermont Office of Veterans Affairs', 'https://veterans.vermont.gov', {
     militaryRetirement: 'partial',
     militaryNote: 'Vermont may tax military retirement pay when income is over the state limit. Confirm with the Department of Taxes.',
-    property: { minRating: 50, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 50% or higher service-connected rating may exempt part of the home’s value. Towns may adopt a higher exemption. Confirm with the town lister or assessor.' },
+    property: { minRating: 50, requiresPT: false, tdiuOk: true, summary: 'A veteran with a 50% or higher service-connected rating (including TDIU) may exempt at least $10,000 of the home’s appraised value; towns may adopt up to $40,000. Confirm with the town lister or assessor.' },
     vehicles: { minRating: 0, summary: 'Vermont issues veteran plates. Confirm fee rules with the DMV.' },
     outdoors: { minRating: 60, summary: 'Vermont offers free hunting and fishing licenses for some disabled veterans. Confirm with Fish and Wildlife.' },
     education: { minRating: 0, summary: 'Vermont has education benefits for eligible veterans. Confirm with the Office of Veterans Affairs.' },
@@ -500,8 +500,8 @@ export const STATES = [
   }),
   row('VA', 'Virginia', 'Virginia Department of Veterans Services', 'https://www.dvs.virginia.gov', {
     militaryRetirement: 'partial',
-    militaryNote: 'Virginia may tax military retirement pay above a subtraction that applies at any age. Confirm with Virginia Tax.',
-    property: { minRating: 100, requiresPT: true, tdiuOk: false, summary: 'A veteran with a 100% permanent and total service-connected rating may exempt the principal residence from property tax. Confirm with the local commissioner of the revenue.' },
+    militaryNote: 'Virginia excludes up to $40,000 of military retirement pay at any age. Confirm with Virginia Tax.',
+    property: { minRating: 100, requiresPT: true, tdiuOk: true, summary: 'A veteran with a 100% permanent and total service-connected rating, or P&T TDIU, may fully exempt the principal residence from real-estate tax (Va. Const. Art. X, § 6-A). Confirm with the local commissioner of the revenue.' },
     vehicles: { minRating: 0, summary: 'Virginia issues veteran plates. Some disabled veterans may skip local tax on one vehicle. Confirm with the locality.' },
     outdoors: { minRating: 0, summary: 'Virginia offers veteran hunting and fishing licenses. Confirm with DWR.' },
     education: { minRating: 90, summary: 'Virginia has tuition waivers for eligible dependents of veterans rated 90% or higher, or who died in service. Confirm with the Department of Veterans Services.' },
@@ -511,7 +511,7 @@ export const STATES = [
   row('WA', 'Washington', 'Washington Department of Veterans Affairs', 'https://www.dva.wa.gov', {
     militaryRetirement: 'none',
     militaryNote: 'Washington has no state personal income tax for 2026 and 2027. Confirm later years with the Department of Revenue.',
-    property: { minRating: 80, requiresPT: false, tdiuOk: true, summary: 'A veteran with an 80% or higher service-connected rating, or a total rating, may qualify for an income-based property-tax exemption or deferral. Confirm with the county assessor.' },
+    property: { minRating: 40, requiresPT: false, tdiuOk: true, summary: 'Washington’s income-based property-tax exemption lowers its service-connected disability threshold from 80% (tax years 2026 and earlier) to 40% starting tax year 2027 (or 100% VA compensation/TDIU), subject to county disposable-income limits. Confirm with the county assessor.' },
     vehicles: { minRating: 0, summary: 'Washington issues veteran plates. Confirm fee rules with the Department of Licensing.' },
     outdoors: { minRating: 30, summary: 'Washington offers discounted hunting and fishing licenses for some disabled veterans. Confirm with Fish and Wildlife.' },
     education: { minRating: 0, summary: 'Washington has tuition waivers at public colleges for eligible veterans. Confirm with the school.' },
@@ -521,7 +521,7 @@ export const STATES = [
   row('WV', 'West Virginia', 'West Virginia Department of Veterans Assistance', 'https://veterans.wv.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'West Virginia does not tax military retirement pay.',
-    property: { minRating: 90, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 90% or higher rating may claim a property-tax credit on the primary residence. Confirm with the county assessor and the state tax department.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T: additional tax relief may apply.' } },
+    property: { minRating: 90, requiresPT: false, tdiuOk: true, summary: 'A veteran rated 90%–100% permanently and totally disabled (including P&T TDIU) may claim a refundable West Virginia personal income tax credit equal to 100% of real property taxes paid on the homestead, with no dollar cap (W. Va. Code 11-13MM-4 / TSD-455). Confirm with the State Tax Division.', higher: { minRating: 100, requiresPT: true, summary: 'Unlocks at 100% P&T: additional tax relief may apply.' } },
     vehicles: { minRating: 0, summary: 'West Virginia issues veteran plates. Confirm fee rules with the DMV.' },
     outdoors: { minRating: 0, summary: 'West Virginia offers veteran hunting and fishing licenses. Confirm with the DNR.' },
     education: { minRating: 0, summary: 'West Virginia has education benefits for eligible veterans and dependents.' },
@@ -531,7 +531,7 @@ export const STATES = [
   row('WI', 'Wisconsin', 'Wisconsin Department of Veterans Affairs', 'https://dva.wi.gov', {
     militaryRetirement: 'exempt',
     militaryNote: 'Wisconsin does not tax military retirement pay.',
-    property: { minRating: 100, requiresPT: false, tdiuOk: false, summary: 'A veteran with a 100% service-connected rating may claim a refundable credit for property tax paid on the principal residence. Confirm with the Department of Revenue.' },
+    property: { minRating: 100, requiresPT: false, tdiuOk: true, summary: 'A veteran with a 100% service-connected rating or TDIU who meets Wisconsin residency rules may claim a refundable income-tax credit for property taxes paid on the principal residence. Confirm with the Department of Revenue.' },
     vehicles: { minRating: 0, summary: 'Wisconsin issues veteran plates. Confirm fee rules with the DMV.' },
     outdoors: { minRating: 70, summary: 'Wisconsin offers reduced hunting and fishing licenses for some disabled veterans. Confirm with the DNR.' },
     education: { minRating: 30, summary: 'Wisconsin has tuition remission for eligible veterans and dependents. Confirm with the Department of Veterans Affairs.' },
@@ -541,7 +541,7 @@ export const STATES = [
   row('WY', 'Wyoming', 'Wyoming Veterans Commission', 'https://www.wyomilitary.wyo.gov/resources/veteran/veterans-commission/', {
     militaryRetirement: 'none',
     militaryNote: 'Wyoming has no state personal income tax.',
-    property: { minRating: 10, requiresPT: false, tdiuOk: false, summary: 'A veteran with a compensable service-connected rating may exempt part of the home’s assessed value. Combat veterans may have a separate exemption. Confirm with the county assessor.' },
+    property: { minRating: 10, requiresPT: false, tdiuOk: true, summary: 'A veteran with a compensable service-connected disability (10%+, including TDIU) or qualifying combat service may exempt $6,000 of the home’s assessed value. Confirm with the county assessor.' },
     vehicles: { minRating: 0, summary: 'Wyoming issues veteran plates. Confirm fee rules with the county treasurer.' },
     outdoors: { minRating: 50, summary: 'Wyoming offers free hunting and fishing licenses for some disabled veterans. Confirm with Game and Fish.' },
     education: { minRating: 0, summary: 'Wyoming has education benefits for eligible veterans and dependents, including overseas-combat tuition help. Confirm with the Veterans Commission.' },
