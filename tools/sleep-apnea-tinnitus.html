@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0DM4V2ENC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-T0DM4V2ENC');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep Apnea &amp; Tinnitus VA Claim Checker | Decision Debrief</title>
+<meta name="description" content="Free plain-English VA claim checker for sleep apnea (DC 6847) and tinnitus (DC 6260). See how current VA rating criteria apply, what evidence to gather, and what proposed VA rule changes mean for you.">
+<link rel="canonical" href="https://decision-debrief.com/tools/sleep-apnea-tinnitus.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Decision Debrief">
+<meta property="og:title" content="Sleep Apnea &amp; Tinnitus VA Claim Checker | Decision Debrief">
+<meta property="og:description" content="Free plain-English VA claim checker for sleep apnea (DC 6847) and tinnitus (DC 6260). Check current criteria, evidence needed, and existing-rating protections.">
+<meta property="og:url" content="https://decision-debrief.com/tools/sleep-apnea-tinnitus.html">
+<meta property="og:image" content="https://decision-debrief.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Decision Debrief: Sleep Apnea and Tinnitus VA Claim Checker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sleep Apnea &amp; Tinnitus VA Claim Checker | Decision Debrief">
+<meta name="twitter:description" content="Free plain-English VA claim checker for sleep apnea (DC 6847) and tinnitus (DC 6260). Check current criteria, evidence needed, and existing-rating protections.">
+<meta name="twitter:image" content="https://decision-debrief.com/assets/og-image.png">
+<meta name="apple-itunes-app" content="app-id=6844838412">
+<meta name="theme-color" content="#0a1322">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tools.css">
+<style>
+  .quiz-wrap{margin-top:18px}
+  .progress-bar{height:6px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-bottom:16px}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),#f3cb74);border-radius:999px;transition:width .25s ease;width:10%}
+  .step-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  .q-title{font-family:var(--display);font-size:28px;line-height:1.12;margin:0 0 8px;text-transform:uppercase;letter-spacing:.01em}
+  .q-help{font-size:15px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+  .opt-list{display:flex;flex-direction:column;gap:10px}
+  .opt-btn{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.45;color:var(--text);background:#0c1626;border:1px solid var(--line-strong);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+  .opt-btn:hover{border-color:rgba(226,178,74,.55);background:#101e33}
+  .opt-btn.on{border-color:var(--gold);background:rgba(226,178,74,.14);color:#fff}
+  .opt-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .opt-mark{flex:0 0 20px;width:20px;height:20px;border-radius:999px;border:2px solid var(--line-strong);margin-top:2px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .opt-btn.multi .opt-mark{border-radius:5px}
+  .opt-btn.on .opt-mark{border-color:var(--gold);background:var(--gold);color:#0a1322}
+  .opt-sub{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+  .nav-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+  .nav-row .btn{margin-top:0}
+  .res-card{background:#0c1626;border:1px solid var(--line-strong);border-radius:14px;padding:20px;margin-top:18px}
+  .res-card.strong{border-color:rgba(74,222,128,.55)}
+  .res-card.possible{border-color:rgba(226,178,74,.65)}
+  .res-card.unlikely{border-color:rgba(148,163,184,.4)}
+  .res-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+  .res-cond{font-family:var(--display);font-size:26px;text-transform:uppercase;margin:0;letter-spacing:.02em}
+  .verdict-pill{display:inline-block;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.02em}
+  .verdict-pill.strong{background:rgba(74,222,128,.16);color:#86efac;border:1px solid rgba(74,222,128,.4)}
+  .verdict-pill.possible{background:rgba(226,178,74,.16);color:#f3cb74;border:1px solid rgba(226,178,74,.45)}
+  .verdict-pill.unlikely{background:rgba(148,163,184,.14);color:#cbd5e1;border:1px solid rgba(148,163,184,.35)}
+  .rating-box{background:rgba(91,157,255,.08);border:1px solid rgba(91,157,255,.28);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:15px}
+  .rating-box strong{color:#fff}
+  .protect-box{background:rgba(226,178,74,.1);border:1px solid rgba(226,178,74,.4);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14.5px;line-height:1.55}
+  .res-sub{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);font-weight:700;margin:16px 0 6px}
+  .res-list{margin:0;padding-left:20px;font-size:15px;line-height:1.55}
+  .res-list li{margin-bottom:6px}
+  .rule-box{background:rgba(15,29,51,.85);border:1px solid var(--line-strong);border-radius:14px;padding:18px 20px;margin-top:20px}
+  .rule-box h3{font-family:var(--display);font-size:22px;text-transform:uppercase;margin:0 0 8px;color:#f3cb74}
+  .rule-box p{font-size:14.5px;line-height:1.6;margin:0 0 10px;color:#d6e0ee}
+  .rule-box p:last-child{margin-bottom:0}
+  .next-box{background:#0c1626;border:1px solid var(--line-strong);border-radius:14px;padding:18px 20px;margin-top:18px}
+  .next-box h3{font-family:var(--display);font-size:22px;text-transform:uppercase;margin:0 0 10px}
+  .disclaimer-box{margin-top:18px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13.5px;line-height:1.55;color:#a9b8cc}
+  .sub-group{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .sub-group:first-child{margin-top:0;padding-top:0;border-top:0}
+  .sub-label{font-weight:600;font-size:15px;margin:0 0 8px;color:#fff}
+  .hidden{display:none!important}
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebPage","name":"Sleep Apnea & Tinnitus VA Claim Checker | Decision Debrief","description":"Free plain-English VA claim checker for sleep apnea (DC 6847) and tinnitus (DC 6260).","url":"https://decision-debrief.com/tools/sleep-apnea-tinnitus.html","isPartOf":{"@type":"WebSite","name":"Decision Debrief","url":"https://decision-debrief.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://decision-debrief.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://decision-debrief.com/tools/"},{"@type":"ListItem","position":3,"name":"Sleep apnea & tinnitus checker","item":"https://decision-debrief.com/tools/sleep-apnea-tinnitus.html"}]}]</script>
+<link rel="stylesheet" href="/assets/menu.css">
+<script src="/assets/menu.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+</head>
+<body>
+<div class="glow"></div>
+<header class="topbar" data-menu-host><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.png" alt="Decision Debrief"></a><div class="menu-actions"><a class="toplink" href="/tools/">All free tools</a></div></div></header>
+<main>
+<section class="page-hero"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / Sleep apnea &amp; tinnitus checker</nav>
+  <span class="kicker">Free tool &middot; Updated Dec 2026</span>
+  <h1>Sleep Apnea &amp; Tinnitus <span class="accent">Claim Checker</span></h1>
+  <p class="lede">Answer a few quick questions to see whether you may qualify for VA disability compensation for sleep apnea (DC 6847) or tinnitus (DC 6260) under today&rsquo;s criteria, what evidence to gather, and what VA&rsquo;s pending rule proposal means for you. No account or email needed.</p>
+</div></section>
+
+<section class="sec"><div class="wrap narrow">
+  <div class="tool-box quiz-wrap" id="sat-app">
+    <div id="sat-quiz">
+      <div class="step-meta">
+        <span id="sat-step-label">Question 1</span>
+        <span id="sat-branch-label">Getting started</span>
+      </div>
+      <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="sat-progress"></div></div>
+      <div id="sat-stage"></div>
+      <div class="nav-row">
+        <button class="btn ghost" type="button" id="sat-back">Back</button>
+        <button class="btn" type="button" id="sat-next">Next &rarr;</button>
+      </div>
+    </div>
+
+    <div id="sat-results" class="hidden" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="wrap narrow">
+  <h2>Current VA rating criteria at a glance</h2>
+  <p class="note" style="margin-top:0">As of December 2026, these rules in Title 38 of the Code of Federal Regulations are still in full effect.</p>
+  <div class="cards two">
+    <div class="card">
+      <div class="meta">38 CFR &sect; 4.97 &middot; DC 6847</div>
+      <h3>Sleep Apnea Syndromes</h3>
+      <p>Requires a sleep-study diagnosis (obstructive, central, or mixed). Current tiers:<br>
+      <strong>0%</strong> &mdash; Asymptomatic with documented sleep disorder breathing.<br>
+      <strong>30%</strong> &mdash; Persistent daytime hypersomnolence.<br>
+      <strong>50%</strong> &mdash; Requires a breathing assistance device such as a CPAP.<br>
+      <strong>100%</strong> &mdash; Chronic respiratory failure with CO&#8322; retention, cor pulmonale, or tracheostomy.</p>
+    </div>
+    <div class="card">
+      <div class="meta">38 CFR &sect; 4.87 &middot; DC 6260</div>
+      <h3>Tinnitus, Recurrent</h3>
+      <p><strong>10%</strong> &mdash; Single maximum rating for recurrent tinnitus, whether perceived in one ear, both ears, or in the head. May be rated separately from hearing loss under current rules.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap narrow">
+  <h2>Common questions</h2>
+  <details class="fold"><summary>Did Congress cut sleep apnea or tinnitus ratings in the Major Richard Star Act?</summary><div class="body"><p>No. An earlier House draft of H.R. 9237 included rating changes for sleep apnea and tinnitus, but those provisions were removed from the final bill that passed Congress on December 16, 2026. That bill does not change sleep apnea or tinnitus ratings.</p></div></details>
+  <details class="fold"><summary>Could VA still change the ratings on its own?</summary><div class="body"><p>Yes, VA has authority under 38 U.S.C. 1155 to update the rating schedule by regulation. VA published a proposed rule in February 2022 (RIN 2900-AQ72, 87 FR 8474) that would rate sleep apnea based on treatment effectiveness and fold tinnitus into an underlying condition such as hearing loss. That rule has not been finalized yet; the latest federal Unified Agenda lists an estimated Final Action date of April 2027, which is non-binding and has shifted before.</p></div></details>
+  <details class="fold"><summary>If VA changes the schedule later, would my existing rating be cut?</summary><div class="body"><p>Under 38 CFR &sect; 3.951(a), a change to the rating schedule cannot be used to reduce a disability rating already in effect on the date of the change unless medical evidence shows your condition has actually improved. Ratings held at the same level for 5 years have added stabilization rules under 38 CFR &sect; 3.344, and ratings held for 20 years or more cannot be reduced except for fraud under 38 CFR &sect; 3.951(b).</p></div></details>
+  <details class="fold"><summary>Is sleep apnea a PACT Act presumptive condition?</summary><div class="body"><p>No. Sleep apnea itself is not a PACT Act or Gulf War presumptive condition. However, chronic rhinitis, chronic sinusitis, and asthma are PACT Act presumptives for qualifying burn pit and toxic exposure service, and veterans often claim sleep apnea as secondary to those conditions with a medical nexus opinion.</p></div></details>
+</div></section>
+
+<section class="sec alt"><div class="wrap narrow">
+  <div class="app-cta">
+    <span class="kicker">Decision Debrief app</span>
+    <h2>Need help with your decision letter or C&amp;P exam?</h2>
+    <p>Upload your VA decision letter or C&amp;P exam report in Decision Debrief for a plain-English breakdown of what VA granted, what it denied, and what evidence was missing. Decision Debrief is free to download with free tools built in and optional paid features.</p>
+    <div class="store-badges">
+      <a class="store-apple" href="https://apps.apple.com/us/app/decision-debrief/id6844838412"><img src="/assets/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
+      <a class="store-google" href="https://play.google.com/store/apps/details?id=com.veteranadvocacygroup.decisiondebrief"><img src="/assets/get-it-on-google-play.png" width="134" height="40" alt="Get it on Google Play"></a>
+    </div>
+  </div>
+  <h3 style="margin-top:34px;font-size:20px">More free tools</h3>
+  <div class="chips">
+    <a href="/tools/mos-condition-checker.html">MOS condition checker</a>
+    <a href="/tools/state-benefits.html">State benefits finder</a>
+    <a href="/tools/statement-builder.html">Statement builder</a>
+    <a href="/tools/c-and-p-exam-prep.html">C&amp;P exam prep</a>
+    <a href="/tools/symptom-logs.html">Symptom logs</a>
+    <a href="/tools/secondary-conditions.html">Secondary condition explorer</a>
+    <a href="/tools/back-pay.html">VA back pay calculator</a>
+    <a href="/tools/tdiu-checker.html">TDIU checker</a>
+    <a href="/tools/va-forms.html">Common VA forms</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><img src="/assets/logo.png" alt="Decision Debrief"><div class="foot-links"><a href="/">Home</a><a href="/guides/">Guides</a><a href="/tools/">Free tools</a><a href="/how-to.html">How-to videos</a><a href="/paid-features.html">Paid features</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/delete-account.html">Delete account</a></div><div class="disc"><strong>Built with input from a VA-accredited claims agent.</strong><br>General information only, not representation or legal advice.<br>Not affiliated with or endorsed by the VA.</div></div></footer>
+<script src="/assets/js/sleep-apnea-tinnitus.js"></script>
+</body>
+</html>
