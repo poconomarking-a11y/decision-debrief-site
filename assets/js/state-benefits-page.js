@@ -46,7 +46,8 @@ function readFinder() {
   const query = params();
   const base = emptyStateFinder();
   const stateId = resolveStateId(query.get('state')) || '';
-  const rating = Number(query.get('rating'));
+  const rawRating = query.get('rating');
+  const rating = rawRating === null || rawRating.trim() === '' ? NaN : Number(rawRating);
   const category = query.get('category') || 'all';
   return {
     ...base,
@@ -82,77 +83,62 @@ function shareUrl(finder) {
   return window.location.origin + window.location.pathname + (search ? '?' + search : '');
 }
 
-function lookupLink(item) {
-  if (!item?.url) return '';
-  return '<a class="btn ghost" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.label) + '</a>' +
-    (item.hint ? '<p class="note">' + esc(item.hint) + '</p>' : '');
+const APPLE_URL = 'https://apps.apple.com/us/app/decision-debrief/id6844838412';
+const GOOGLE_URL = 'https://play.google.com/store/apps/details?id=com.veteranadvocacygroup.decisiondebrief';
+
+/* Teaser order: lead with the benefits veterans look for first. */
+const TEASER_ORDER = ['property-tax', 'education', 'vehicles', 'outdoors', 'income-tax', 'homes', 'employment'];
+
+/* One-line, high-level teasers. No dollar amounts, no eligibility fine print, no claim steps. */
+const TEASER_LINES = {
+  'property-tax': 'Property tax relief for eligible disabled veterans.',
+  'income-tax': 'How your state treats this income for tax purposes.',
+  'vehicles': 'Veteran license plates and vehicle fee or tax breaks.',
+  'outdoors': 'Hunting, fishing, and state park benefits for veterans.',
+  'education': 'Education benefits for eligible veterans or dependents.',
+  'homes': 'State veterans homes and care programs.',
+  'employment': 'Veterans preference in state hiring.',
+};
+
+function storeBadges(extraClass) {
+  return '<div class="store-badges' + (extraClass ? ' ' + extraClass : '') + '">' +
+    '<a class="store-apple" href="' + APPLE_URL + '" data-funnel-store="apple"><img src="/assets/download-on-the-app-store.svg" width="120" height="40" alt="Download on the App Store"></a>' +
+    '<a class="store-google" href="' + GOOGLE_URL + '" data-funnel-store="google"><img src="/assets/get-it-on-google-play.png" width="134" height="40" alt="Get it on Google Play"></a>' +
+    '</div>';
 }
 
-function contactCard(state) {
-  if (!state) return '';
-  return '<section class="card contact-card">' +
-    '<div class="kicker">State veterans office</div>' +
-    '<h3>' + esc(state.agency) + '</h3>' +
-    '<p>Call the official state veterans office or open the agency site for current forms and local office locations.</p>' +
-    '<div class="claim-actions">' +
-    '<a class="btn" href="tel:' + esc(state.phone) + '">Call ' + esc(state.phoneDisplay) + '</a>' +
-    '<a class="btn ghost" href="' + esc(state.url) + '" target="_blank" rel="noopener noreferrer">Open ' + esc(state.agency) + '</a>' +
-    '</div>' +
-    '<p class="note">' + esc(String(state.url || '').replace(/^https:\/\//, '')) + '</p>' +
-    '</section>';
+function pickTeasers(model) {
+  const rank = (item) => {
+    const i = TEASER_ORDER.indexOf(item.category);
+    return i === -1 ? TEASER_ORDER.length : i;
+  };
+  const pool = model.now.length ? model.now : model.all;
+  return pool
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => rank(a.item) - rank(b.item) || a.index - b.index)
+    .slice(0, 3)
+    .map((entry) => entry.item);
 }
 
-function claimDrawer(item, open) {
-  const claim = item.claim;
-  if (!claim) return '';
-  const docs = (claim.documents || []).map((doc) => '<li>' + esc(doc) + '</li>').join('');
-  const steps = (claim.steps || []).map((step) => '<li>' + esc(step) + '</li>').join('');
-  return '<div class="claim-drawer" id="claim-' + esc(item.id) + '"' + (open ? '' : ' hidden') + '>' +
-    '<h4>How it works</h4><p>' + esc(claim.howItWorks) + '</p>' +
-    '<h4>What you need</h4><ul>' + docs + '</ul>' +
-    '<div class="claim-actions"><a class="btn ghost" href="' + esc(claim.letterUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(claim.letterLabel) + '</a></div>' +
-    '<h4>How to apply and who to contact</h4>' +
-    '<p>Apply with ' + esc(claim.applyOffice) + '. The state veterans office is ' + esc(claim.phoneDisplay) + '.</p>' +
-    '<ol>' + steps + '</ol>' +
-    '<div class="claim-actions">' +
-    '<a class="btn" href="' + esc(claim.applyUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(claim.applyLabel) + '</a>' +
-    '<a class="btn ghost" href="tel:' + esc(claim.phone) + '">Call ' + esc(claim.phoneDisplay) + '</a>' +
-    '<a class="btn ghost" href="' + esc(VA_BENEFIT_LETTER_URL) + '" target="_blank" rel="noopener noreferrer">VA Benefit Summary Letter</a>' +
-    '</div></div>';
-}
-
-function benefitCard(item, expandedId) {
-  const tone = item.status === 'now' ? 'now' : 'later';
-  const open = expandedId === item.id;
-  return '<article class="card benefit-card ' + tone + (open ? ' open' : '') + '" data-benefit="' + esc(item.id) + '">' +
-    '<button class="benefit-toggle" type="button" data-toggle="' + esc(item.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="claim-' + esc(item.id) + '">' +
-    '<div class="benefit-top"><h3>' + esc(item.title) + '</h3><span class="status-pill ' + tone + '">' + esc(item.label) + '</span></div>' +
-    '<p>' + esc(item.summary) + '</p>' +
-    '<span class="claim-link">' + (open ? 'Hide how to claim' : 'How to claim') + '</span>' +
-    '</button>' +
-    claimDrawer(item, open) +
+function teaserCard(item) {
+  const line = TEASER_LINES[item.category] || 'A state veteran benefit to check.';
+  return '<article class="card sb-teaser">' +
+    '<div class="sb-teaser-top"><h3>' + esc(item.title) + '</h3><span class="sb-lock" aria-hidden="true">Details in app</span></div>' +
+    '<p>' + esc(line) + '</p>' +
     '</article>';
 }
 
-function localSection(model) {
-  const lookups = model.lookups;
-  const rapids = lookups.rapids;
-  return '<div class="kicker section-label">Local county lookups</div>' +
-    '<section class="card">' +
-    '<p>These buttons open official lookups. This page does not store county phone numbers or local tax dollar amounts, because those change and there are more than 3,000 counties.</p>' +
-    '<div class="lookup-list">' +
-    lookupLink(lookups.findRep) +
-    lookupLink(lookups.facilities) +
-    (lookups.targeted
-      ? lookupLink(lookups.cvso) + lookupLink(lookups.propertyTax) + lookupLink(lookups.localReps) + lookupLink(lookups.localFacilities)
-      : '<p class="note">Enter a county or ZIP with a state selected to add targeted county lookups.</p>') +
-    '</div></section>' +
-    (rapids
-      ? '<section class="card' + (rapids.prominent ? ' contact-card' : '') + '"><div class="kicker">' + (rapids.prominent ? '100% ID card' : 'Military ID card') + '</div>' +
-        '<h3>' + esc(rapids.title) + '</h3><p>' + esc(rapids.summary) + '</p>' +
-        '<div class="lookup-list">' + lookupLink(rapids.locator) + (rapids.local ? lookupLink(rapids.local) : '<p class="note">Enter a county or ZIP to search the official locator by that ZIP or city.</p>') + '</div>' +
-        '<p class="note">idco.dmdc.osd.mil/idco</p></section>'
-      : '');
+function lockedCard(stateName, remaining) {
+  const more = remaining > 0
+    ? '+ ' + remaining + ' more ' + esc(stateName) + ' benefit' + (remaining === 1 ? '' : 's') + ', exact dollar amounts, eligibility rules &amp; step-by-step claim guides are inside the Decision Debrief app'
+    : 'Exact dollar amounts, eligibility rules &amp; step-by-step claim guides for ' + esc(stateName) + ' are inside the Decision Debrief app';
+  return '<section class="sb-locked" aria-label="Full ' + esc(stateName) + ' benefits in the app">' +
+    '<div class="sb-locked-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path fill="currentColor" d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V7Zm3 9.7V18h-2v-1.3a1.5 1.5 0 1 1 2 0Z"/></svg></div>' +
+    '<h3>' + more + '</h3>' +
+    '<p class="sb-locked-sub">Download the app, enter your rating and ZIP, and see every benefit you may qualify for and how to claim it.</p>' +
+    storeBadges('sb-locked-badges') +
+    '<p class="sb-locked-meta">Free to download, with free tools built in and optional paid features.</p>' +
+    '</section>';
 }
 
 function fillSelect(select, finder) {
@@ -184,7 +170,7 @@ function renderChips(finder) {
 function renderResults(finder) {
   const box = document.getElementById('sb-results');
   if (!finder.stateId) {
-    box.innerHTML = '<p class="note">Choose a state to see published veteran benefits, How to Claim guides, and the state veterans office contact card.</p>';
+    box.innerHTML = '<p class="note">Choose your state and VA rating to see how many veteran benefits you may qualify for.</p>';
     document.getElementById('sb-share-url').textContent = shareUrl(finder);
     return;
   }
@@ -193,24 +179,30 @@ function renderResults(finder) {
     box.innerHTML = '<p class="note">That state could not be loaded. Choose a state from the list.</p>';
     return;
   }
-  const now = model.now.map((item) => benefitCard(item, finder.expandedId)).join('') ||
-    '<p class="note">No benefits in this filter are marked as likely now. Check the higher-tier list and the official state page.</p>';
-  const later = model.later.map((item) => benefitCard(item, finder.expandedId)).join('');
+  const stateName = model.state.name;
+  const qualify = model.now.length;
+  const teasers = pickTeasers(model);
+  const remaining = Math.max(0, model.all.length - teasers.length);
+  const profile = String(model.profile.rating) + '%' + (model.profile.permanent ? ' · P&amp;T' : '') + (model.profile.tdiu ? ' · TDIU' : '');
+  const headline = qualify > 0
+    ? 'You may qualify for <strong>' + qualify + '</strong> veteran benefit' + (qualify === 1 ? '' : 's') + ' in <strong>' + esc(stateName) + '</strong>'
+    : 'See which veteran benefits in <strong>' + esc(stateName) + '</strong> you may qualify for';
+  const laterNote = model.later.length
+    ? '<p class="sb-later">' + model.later.length + ' more ' + (model.later.length === 1 ? 'benefit unlocks' : 'benefits unlock') + ' at a higher rating or need a closer look. The app shows which ones and what it takes.</p>'
+    : '';
   box.innerHTML =
-    '<section class="card summary-card result">' +
-    '<div class="kicker">' + esc(model.state.name) + '</div>' +
-    '<p class="mid">' + esc(String(model.profile.rating)) + '%' + (model.profile.permanent ? ' · P&amp;T' : '') + (model.profile.tdiu ? ' · TDIU' : '') + '</p>' +
-    '<p>' + model.now.length + ' likely now · ' + model.later.length + ' higher tier or confirm</p>' +
+    '<section class="card summary-card result sb-headline">' +
+    '<div class="kicker">' + esc(stateName) + ' · ' + profile + '</div>' +
+    '<h2 class="sb-count">' + headline + '</h2>' +
+    laterNote +
     '</section>' +
-    contactCard(model.state) +
-    '<div class="kicker section-label">Likely qualifies now</div>' + now +
-    (later ? '<div class="kicker section-label">Higher tier or confirm</div>' + later : '') +
-    contactCard(model.state) +
-    localSection(model) +
-    '<p class="note">' + esc(model.note) + '</p>';
+    (teasers.length
+      ? '<div class="kicker section-label">A few of your ' + esc(stateName) + ' benefits</div><div class="sb-teasers">' + teasers.map(teaserCard).join('') + '</div>'
+      : '') +
+    lockedCard(stateName, remaining) +
+    '<p class="note">Educational summary only. Counts are based on the rating you picked and published state rules. Confirm with the state veterans agency and your county before you apply. Decision Debrief is not affiliated with or endorsed by the VA.</p>';
   document.getElementById('sb-share-url').textContent = shareUrl({ ...finder, stateId: model.state.id });
-  const title = model.state.name + ' Veteran Benefits | Decision Debrief';
-  document.title = title;
+  document.title = stateName + ' Veteran Benefits | Decision Debrief';
 }
 
 function currentFromForm(finder) {
@@ -279,15 +271,6 @@ function init() {
     renderChips(finder);
     renderResults(finder);
     writeUrl(finder);
-  });
-  document.getElementById('sb-results').addEventListener('click', function (event) {
-    const btn = event.target.closest('[data-toggle]');
-    if (!btn) return;
-    const id = btn.getAttribute('data-toggle');
-    finder.expandedId = finder.expandedId === id ? '' : id;
-    renderResults(finder);
-    const open = document.querySelector('[data-toggle="' + id + '"]');
-    if (open) open.focus();
   });
   document.getElementById('sb-share').addEventListener('click', async function () {
     const url = shareUrl(finder);
