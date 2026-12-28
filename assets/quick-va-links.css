@@ -1,0 +1,44 @@
+/* Quick VA Links page. Same palette as the rest of Decision Debrief. */
+.qvl-note{color:#8ea0b8;font-size:13.5px;line-height:1.6;margin-top:12px}
+.qvl-disclaimer{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(91,157,255,.06);color:var(--muted);font-size:14.5px;line-height:1.55}
+.qvl-disclaimer b{color:var(--text);font-weight:600}
+.qvl-search-wrap{position:sticky;top:0;z-index:20;padding:10px 0 12px;background:linear-gradient(180deg,rgba(10,19,34,.98),rgba(10,19,34,.92));backdrop-filter:blur(8px)}
+.qvl-search-label{display:block;font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--gold);margin-bottom:8px}
+.qvl-search{width:100%;min-height:52px;padding:14px 16px;border-radius:14px;border:1px solid var(--line-strong);background:var(--card);color:var(--text);font:inherit;font-size:17px}
+.qvl-search:focus{outline:2px solid var(--gold);outline-offset:2px}
+.qvl-search::placeholder{color:#8ea0b8}
+.qvl-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.qvl-count{color:var(--muted);font-size:14px}
+.qvl-clear{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line-strong);background:transparent;color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.qvl-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.qvl-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(91,157,255,.06);color:#d6e2f2;text-decoration:none;font-size:14px}
+.qvl-cat{padding:22px 0 8px;scroll-margin-top:92px}
+.qvl-cat h2{margin-bottom:8px}
+.qvl-cat .lede{margin-bottom:14px}
+.qvl-list{display:grid;gap:14px}
+.qvl-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px}
+.qvl-card h3{font-size:24px}
+.qvl-card p{color:var(--muted);font-size:15.5px;line-height:1.55;margin-top:8px}
+.qvl-card .note{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(226,178,74,.35);background:rgba(226,178,74,.08);color:#d6e2f2;font-size:14px;line-height:1.5}
+.qvl-card .note a{color:var(--blue-soft)}
+.qvl-actions{display:grid;gap:10px;margin-top:14px}
+.qvl-btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:14px 16px;border-radius:12px;background:linear-gradient(180deg,#5b9dff,#2f74e6);color:#fff;font-weight:600;font-size:16px;line-height:1.3;text-align:center;text-decoration:none;box-shadow:0 8px 24px rgba(47,116,230,.28)}
+.qvl-btn.secondary{background:transparent;border:1px solid var(--line-strong);box-shadow:none;color:var(--text)}
+.qvl-empty{display:none;margin:18px 0;padding:18px;border:1px dashed var(--line-strong);border-radius:16px;color:var(--muted)}
+.qvl-empty.show{display:block}
+.qvl-crisis{position:sticky;bottom:0;z-index:25;margin-top:28px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(226,178,74,.45);background:#0d1829;color:var(--text);font-size:15px;line-height:1.5}
+.qvl-crisis a{color:var(--gold);font-weight:600}
+.qvl-crisis p{margin:0}
+.qvl-home{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid rgba(226,178,74,.55);border-radius:22px;padding:24px;margin:0 0 22px;position:relative;overflow:hidden}
+.qvl-home .free{font-family:var(--display);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+.qvl-home h3{margin-top:8px;font-size:30px}
+.qvl-home h3::after{content:" \2192";color:var(--blue-soft)}
+.qvl-home p{color:var(--muted);font-size:16px;line-height:1.5;margin-top:10px}
+.qvl-home:hover{border-color:var(--gold)}
+@media (min-width:700px){
+  .qvl-list{grid-template-columns:1fr 1fr}
+  .qvl-card{padding:22px}
+}
+@media (min-width:900px){
+  .qvl-home{padding:34px}
+}
