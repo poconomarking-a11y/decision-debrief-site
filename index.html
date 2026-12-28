@@ -105,7 +105,8 @@
   .nav-links { display: none; gap: 28px; font-size: 15px; }
   .nav-links a { color: var(--muted); text-decoration: none; }
 
-  .hero-howto { margin-top: 16px; }
+  .hero-howto { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  @media (min-width: 900px) { .hero-howto { justify-content: flex-start; } }
   .howto-btn { margin-top: 0; gap: 8px; }
   /* hero */
   .hero { padding: 18px 0 36px; text-align: center; }

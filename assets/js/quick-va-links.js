@@ -16,7 +16,11 @@
     var q = norm(input.value);
     var shown = 0;
     cards.forEach(function (card) {
-      var hay = norm(card.getAttribute("data-search") + " " + card.textContent);
+      var hay = norm(
+        (card.getAttribute("data-search") || "") + " " +
+        (card.querySelector("h3") ? card.querySelector("h3").textContent : "") + " " +
+        Array.prototype.map.call(card.querySelectorAll(".qvl-btn"), function (btn) { return btn.textContent; }).join(" ")
+      );
       var match = !q || hay.indexOf(q) !== -1;
       card.hidden = !match;
       if (match) shown += 1;

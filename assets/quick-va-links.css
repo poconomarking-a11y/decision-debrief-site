@@ -12,7 +12,8 @@
 .qvl-clear{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line-strong);background:transparent;color:var(--text);font:inherit;font-size:14px;cursor:pointer}
 .qvl-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
 .qvl-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(91,157,255,.06);color:#d6e2f2;text-decoration:none;font-size:14px}
-.qvl-cat{padding:22px 0 8px;scroll-margin-top:92px}
+.qvl-cat{padding:22px 0 8px;scroll-margin-top:168px}
+.qvl-card{scroll-margin-top:168px}
 .qvl-cat h2{margin-bottom:8px}
 .qvl-cat .lede{margin-bottom:14px}
 .qvl-list{display:grid;gap:14px}
