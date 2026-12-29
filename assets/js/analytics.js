@@ -16,7 +16,8 @@
     action: true,
     state_code: true,
     store: true,
-    page_path: true
+    page_path: true,
+    source: true
   };
   var firedOnce = {};
 
@@ -83,6 +84,11 @@
         out[key] = cleanPath(value);
         return;
       }
+      if (key === "source") {
+        value = String(value).toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+        if (value) out[key] = value;
+        return;
+      }
       value = cleanToken(value);
       if (value) out[key] = value;
     });
@@ -137,9 +143,17 @@
     var storeLink = target.closest("a");
     var store = storeFromLink(storeLink);
     if (store) {
+      var source = "";
+      try {
+        source = String(new URLSearchParams(location.search).get("utm_source") || "");
+      } catch (err) {
+        source = "";
+      }
+      if (!source && /^\/get(\.html)?\/?$/.test(String(location.pathname || ""))) source = "get";
       track("app_store_click", {
         store: store,
-        page_path: location.pathname
+        page_path: location.pathname,
+        source: source
       });
     }
 
