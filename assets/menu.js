@@ -1,6 +1,6 @@
 (function(){
-  var LINKS=[["How it works","/#how",""],["Features","/#features",""],["Guides","/guides/",""],["Free tools","/tools/",""],["For offices","/#offices",""],["How-to videos","/how-to.html","hl"],["Paid features","/paid-features.html",""],["FAQ","/#faq",""],["Support","/support.html",""]];
-  LINKS.splice(4,0,["Quick VA Links","/quick-va-links.html",""]);
+  var LINKS=[["How it works","/#how",""],["Features","/#features",""],["Guides","/guides/",""],["Blog","/blog/",""],["Free tools","/tools/",""],["For offices","/#offices",""],["How-to videos","/how-to.html","hl"],["Paid features","/paid-features.html",""],["FAQ","/#faq",""],["Support","/support.html",""]];
+  LINKS.splice(5,0,["Quick VA Links","/quick-va-links.html",""]);
   function init(){
     var hosts=document.querySelectorAll('[data-menu-host]');
     hosts.forEach(function(host,idx){
