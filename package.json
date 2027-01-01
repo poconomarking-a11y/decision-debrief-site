@@ -1,0 +1,8 @@
+{
+  "name": "decision-debrief-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:seo": "node scripts/build-seo-pages.mjs"
+  }
+}
