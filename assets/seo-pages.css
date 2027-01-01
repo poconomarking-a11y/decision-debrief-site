@@ -1,0 +1,24 @@
+/* Crawlable state-benefit and VA-rating landing pages. */
+.seo-page .guide p { margin-top: 14px; }
+.seo-grid { display: grid; gap: 12px; margin-top: 16px; }
+.seo-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.seo-card h3 { font-size: 22px; }
+.seo-card p { color: var(--muted); font-size: 15.5px; line-height: 1.55; margin-top: 8px; }
+.seo-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.seo-meta span { font-size: 12.5px; color: #d6e2f2; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 10px; background: rgba(91,157,255,.06); }
+.cta-band { margin-top: 8px; }
+.rating-note { margin-top: 16px; }
+.state-list { display: grid; gap: 10px; margin-top: 16px; }
+.state-list a { display: block; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.state-list a:hover { border-color: var(--line-strong); }
+.state-list strong { display: block; font-family: var(--display); font-size: 22px; text-transform: uppercase; letter-spacing: .02em; }
+.state-list span { display: block; margin-top: 4px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.cond-list { display: grid; gap: 12px; margin-top: 16px; }
+@media (min-width: 700px) {
+  .seo-grid.two { grid-template-columns: 1fr 1fr; }
+  .state-list { grid-template-columns: 1fr 1fr; }
+  .cond-list { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 980px) {
+  .state-list { grid-template-columns: 1fr 1fr 1fr; }
+}
