@@ -9,7 +9,8 @@
   var ALLOWED_EVENTS = {
     tool_used: true,
     tool_print_pdf: true,
-    app_store_click: true
+    app_store_click: true,
+    newsletter_signup: true
   };
   var ALLOWED_KEYS = {
     tool_name: true,

@@ -1,0 +1,186 @@
+/* Decision Debrief newsletter signup. Navy/gold, mobile-first. */
+.dd-nl {
+  --nl-bg: #0a1322;
+  --nl-card: #111d30;
+  --nl-card-2: #14243a;
+  --nl-line: rgba(127, 178, 255, .16);
+  --nl-line-strong: rgba(127, 178, 255, .30);
+  --nl-text: #f3f6fa;
+  --nl-muted: #aebdd0;
+  --nl-blue: #5b9dff;
+  --nl-blue-soft: #9cc3ff;
+  --nl-gold: #e2b24a;
+  --nl-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --nl-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  position: relative;
+  z-index: 1;
+  color: var(--nl-text);
+  font-family: var(--nl-body);
+  text-align: left;
+}
+.dd-nl-card {
+  background: radial-gradient(120% 120% at 50% 0%, rgba(226, 178, 74, .16), rgba(17, 29, 48, 1) 58%);
+  border: 1px solid rgba(226, 178, 74, .45);
+  border-radius: 22px;
+  padding: 22px 18px 20px;
+}
+.dd-nl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--nl-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: 14px;
+  color: var(--nl-gold);
+}
+.dd-nl-kicker::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--nl-gold);
+}
+.dd-nl h2,
+.dd-nl h3,
+.dd-nl-title {
+  font-family: var(--nl-display);
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  margin: 10px 0 0;
+  line-height: 1.05;
+  color: var(--nl-text);
+}
+.dd-nl-title { font-size: clamp(26px, 7vw, 36px); }
+.dd-nl-copy {
+  margin: 10px 0 0;
+  color: var(--nl-muted);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.dd-nl-form { margin-top: 16px; }
+.dd-nl-grid {
+  display: grid;
+  gap: 12px;
+}
+.dd-nl-field { display: grid; gap: 6px; }
+.dd-nl-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #d6e2f2;
+}
+.dd-nl-optional {
+  font-weight: 500;
+  color: #8ea0b8;
+}
+.dd-nl input,
+.dd-nl select {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--nl-text);
+  background: #0c1626;
+  border: 1px solid var(--nl-line-strong);
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 48px;
+}
+.dd-nl select { appearance: auto; }
+.dd-nl input:focus-visible,
+.dd-nl select:focus-visible,
+.dd-nl button:focus-visible,
+.dd-nl a:focus-visible {
+  outline: 2px solid var(--nl-gold);
+  outline-offset: 2px;
+}
+.dd-nl input[aria-invalid="true"] {
+  border-color: #f0b46a;
+}
+.dd-nl-submit {
+  font-family: var(--nl-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: #0a1322;
+  background: linear-gradient(180deg, #f0c45c, #e2b24a);
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  min-height: 48px;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(226, 178, 74, .28), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.dd-nl-submit:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+.dd-nl-privacy {
+  margin: 12px 0 0;
+  color: #8ea0b8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.dd-nl-privacy a { color: var(--nl-blue-soft); }
+.dd-nl-status {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.dd-nl-status[hidden] { display: none; }
+.dd-nl-status.is-error { color: #f0b46a; }
+.dd-nl-status.is-success { color: #7fd8a6; }
+.dd-nl-success {
+  margin-top: 8px;
+}
+.dd-nl-success h3,
+.dd-nl-success .dd-nl-title {
+  font-size: clamp(24px, 6vw, 32px);
+}
+.dd-nl-hp {
+  position: absolute !important;
+  left: -10000px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.dd-nl.is-compact .dd-nl-card {
+  padding: 18px 16px 16px;
+  border-radius: 18px;
+  margin: 0 0 22px;
+}
+.dd-nl.is-compact .dd-nl-title { font-size: 24px; }
+.dd-nl.is-compact .dd-nl-copy { font-size: 14.5px; }
+.dd-nl.is-compact .dd-nl-grid {
+  grid-template-columns: 1fr;
+}
+footer .dd-nl { margin-bottom: 8px; }
+@media (min-width: 700px) {
+  .dd-nl-card { padding: 28px 26px 24px; }
+  .dd-nl:not(.is-compact) {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .dd-nl:not(.is-compact) .dd-nl-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dd-nl:not(.is-compact) .dd-nl-field-email,
+  .dd-nl:not(.is-compact) .dd-nl-actions {
+    grid-column: 1 / -1;
+  }
+  .dd-nl.is-compact .dd-nl-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .dd-nl.is-compact .dd-nl-submit { width: auto; min-width: 160px; }
+}
+@media print {
+  .dd-nl { display: none !important; }
+}
