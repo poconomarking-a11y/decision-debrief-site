@@ -106,7 +106,7 @@ function card(id, category, title, summary, gate, profile, state) {
 
 function higherCard(id, category, title, gate, profile) {
   if (!gate?.higher) return null;
-  if (meetsGate({ ...gate.higher, tdiuOk: gate.tdiuOk }, profile)) return null;
+  if (meetsGate({ tdiuOk: gate.tdiuOk, ...gate.higher }, profile)) return null;
   if (!meetsGate({ ...gate, higher: null }, profile) && !meetsGate(gate, profile)) return null;
   return {
     id: id + '-higher',

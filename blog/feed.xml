@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Decision Debrief Blog</title>
+    <link>https://decision-debrief.com/blog/</link>
+    <description>Timely, plain-English posts on VA news, claim tips, and state benefits for veterans.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://decision-debrief.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>What Changed for Veterans on January 1, 2027</title>
+      <link>https://decision-debrief.com/blog/what-changed-for-veterans-on-january-1-2027/</link>
+      <guid isPermaLink="true">https://decision-debrief.com/blog/what-changed-for-veterans-on-january-1-2027/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <category>VA News</category>
+      <dc:creator>Brian Evichin, VA-Accredited Claims Agent</dc:creator>
+      <description>The Star Act is law, Fully Developed Claims ended, community care has new contractors, 2027 pay rates are in effect, and Arizona’s property-tax rules just opened. Here is what actually changed.</description>
+    </item>
+  </channel>
+</rss>
