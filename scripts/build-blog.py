@@ -66,14 +66,16 @@ HEAD_COMMON = """<meta charset="utf-8">
 <link rel="stylesheet" href="/assets/tools.css">
 <link rel="stylesheet" href="/assets/guides.css">
 <link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/newsletter.css">
 <script type="application/ld+json">{jsonld}</script>
 <link rel="stylesheet" href="/assets/menu.css">
 <script src="/assets/menu.js" defer></script>
-<script src="/assets/js/analytics.js" defer></script>"""
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/newsletter.js" defer></script>"""
 
 HEADER = """<header class="topbar" data-menu-host><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.png" alt="Decision Debrief"></a><div class="menu-actions"><a class="toplink" href="/blog/">All posts</a></div></div></header>"""
 
-FOOTER = """<footer><div class="wrap"><img src="/assets/logo.png" alt="Decision Debrief"><div class="foot-links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/guides/">Guides</a><a href="/tools/">Free tools</a><a href="/how-to.html">How-to videos</a><a href="/paid-features.html">Paid features</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/delete-account.html">Delete account</a></div><div class="disc"><strong>Built with input from a VA-accredited claims agent.</strong><br>General information only, not representation or legal advice.<br>Not affiliated with or endorsed by the VA.</div></div></footer>"""
+FOOTER = """<footer><div class="wrap"><img src="/assets/logo.png" alt="Decision Debrief"><div class="foot-links"><a href="/">Home</a><a href="/get">Get the app</a><a href="/blog/">Blog</a><a href="/guides/">Guides</a><a href="/veteran-benefits/">State benefits</a><a href="/va-ratings/">VA ratings</a><a href="/tools/">Free tools</a><a href="/cheat-sheet/">Cheat sheet</a><a href="/how-to.html">How-to videos</a><a href="/paid-features.html">Paid features</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/delete-account.html">Delete account</a></div><div class="disc"><strong>Built with input from a VA-accredited claims agent.</strong><br>General information only, not representation or legal advice.<br>Not affiliated with or endorsed by the VA.</div></div></footer>"""
 
 APP_CTA = """<div class="app-cta"><span class="kicker">Decision Debrief app</span><h2 style="margin-top:12px">Need a VA letter explained?</h2><p class="lede">Upload your VA decision letter and see what was granted, what was denied, and why, in plain English, with your appeal deadline and review options. Decision Debrief is free to download with free tools built in and optional paid features.</p>
       <div class="store-badges">
@@ -153,7 +155,7 @@ def newsletter_block() -> str:
     empty = "true" if not stripped else "false"
     return (
         f'<section class="sec newsletter-slot" data-empty="{empty}" '
-        f'aria-label="Newsletter signup">\n<div class="wrap narrow">\n{raw}'
+        f'aria-label="Newsletter signup">\n<div class="wrap narrow">\n'
         f"{stripped}\n</div></section>"
     )
 
@@ -223,7 +225,8 @@ def build_index(posts: list[dict]) -> str:
     body = f"""<section class="page-hero"><div class="wrap narrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Blog</nav><span class="kicker">Veteran updates</span><h1>VA news, in <span class="accent">plain English</span></h1><p class="lede">Timely posts on VA news, claim tips, and state benefits. Written for veterans, with official sources linked.</p><p class="byline">{html.escape(AUTHOR)}</p><p class="feed-link"><a href="/blog/feed.xml">RSS feed</a></p></div></section>
 <section class="sec"><div class="wrap narrow"><div class="blog-list cards">{listing}</div></div></section>
 <section class="sec"><div class="wrap narrow">{APP_CTA}</div></section>
-<section class="sec alt"><div class="wrap narrow"><h3 style="font-size:20px">Free tools that go with these posts</h3>{TOOL_CHIPS}</div></section>"""
+<section class="sec alt"><div class="wrap narrow"><h3 style="font-size:20px">Free tools that go with these posts</h3>{TOOL_CHIPS}</div></section>
+{newsletter_block()}"""
     return page(
         "VA News and Veteran Updates | Decision Debrief",
         "Timely, plain-English posts on VA news, claim tips, and state benefits for veterans.",

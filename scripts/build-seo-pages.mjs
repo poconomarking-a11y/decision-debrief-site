@@ -82,10 +82,12 @@ ${gtag()}
 <link rel="stylesheet" href="/assets/tools.css">
 <link rel="stylesheet" href="/assets/guides.css">
 <link rel="stylesheet" href="/assets/seo-pages.css">
+<link rel="stylesheet" href="/assets/newsletter.css">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <link rel="stylesheet" href="/assets/menu.css">
 <script src="/assets/menu.js" defer></script>
 <script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/newsletter.js" defer></script>
 </head>`;
 }
 
@@ -96,7 +98,7 @@ function header(toplinkHref, toplinkLabel) {
 }
 
 function footer() {
-  return `<footer><div class="wrap"><img src="/assets/logo.png" alt="Decision Debrief"><div class="foot-links"><a href="/">Home</a><a href="/get">Get the app</a><a href="/veteran-benefits/">State benefits</a><a href="/va-ratings/">VA ratings</a><a href="/guides/">Guides</a><a href="/tools/">Free tools</a><a href="/how-to.html">How-to videos</a><a href="/paid-features.html">Paid features</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/delete-account.html">Delete account</a></div><div class="disc"><strong>Built with input from a VA-accredited claims agent.</strong><br>General information only, not representation or legal advice.<br>Not affiliated with or endorsed by the VA. VA decides disability ratings.</div></div></footer>
+  return `<footer><div class="wrap"><img src="/assets/logo.png" alt="Decision Debrief"><div class="foot-links"><a href="/">Home</a><a href="/get">Get the app</a><a href="/blog/">Blog</a><a href="/guides/">Guides</a><a href="/veteran-benefits/">State benefits</a><a href="/va-ratings/">VA ratings</a><a href="/tools/">Free tools</a><a href="/cheat-sheet/">Cheat sheet</a><a href="/how-to.html">How-to videos</a><a href="/paid-features.html">Paid features</a><a href="/privacy.html">Privacy</a><a href="/support.html">Support</a><a href="/delete-account.html">Delete account</a></div><div class="disc"><strong>Built with input from a VA-accredited claims agent.</strong><br>General information only, not representation or legal advice.<br>Not affiliated with or endorsed by the VA. VA decides disability ratings.</div></div></footer>
 </body>
 </html>
 `;
@@ -166,14 +168,14 @@ function ratingGate(benefit) {
   if (benefit.requiresPT) bits.push('P&T required');
   if (benefit.requiresPermanent) bits.push('Permanent rating required');
   if (benefit.tdiuOk === true) bits.push('TDIU can qualify');
-  if (benefit.tdiuOk === false) bits.push('TDIU alone does not meet this gate');
+  if (benefit.tdiuOk === false && ((benefit.minRating || 0) > 0 || benefit.requiresPT)) bits.push('TDIU alone does not meet this gate');
   return bits.length ? `<div class="seo-meta">${bits.map((b) => `<span>${esc(b)}</span>`).join('')}</div>` : '';
 }
 
 function benefitCard(title, benefit) {
   if (!benefit?.summary) return '';
   const higher = benefit.higher?.summary
-    ? `<p><strong>Higher tier in the data:</strong> ${esc(benefit.higher.summary)}</p>`
+    ? `<p><strong>Higher tier in the data:</strong> ${esc(benefit.higher.summary)}</p>${benefit.higher.tdiuOk === true ? '<div class="seo-meta"><span>TDIU can qualify for the higher tier when the other higher-tier rules are met</span></div>' : ''}`
     : '';
   return `<article class="seo-card"><h3>${esc(title)}</h3>${ratingGate(benefit)}<p>${esc(benefit.summary)}</p>${higher}</article>`;
 }
@@ -249,6 +251,7 @@ ${faqHtml(faqs)}
 <div class="chips"><a href="/tools/state-benefits.html?state=${esc(state.id)}">${esc(state.name)} benefits finder</a><a href="/veteran-benefits/">All state pages</a><a href="/va-ratings/">VA rating guides</a><a href="/tools/tdiu-checker.html">TDIU checker</a>${neighborLinks}</div>
 </div></section>
 ${cta(`Upload your VA decision letter and see what was granted, denied, and why, in plain English. Then use the ${state.name} summaries on this page with the official state office.`)}
+<section class="sec alt"><div class="wrap narrow"><div data-newsletter="full"></div></div></section>
 </main>
 ${footer()}`;
 }
@@ -347,6 +350,7 @@ ${faqHtml(condition.faq)}
 <div class="chips">${related}${tools}<a href="/va-ratings/">All VA rating guides</a><a href="/guides/how-to-read-a-va-decision-letter.html">How to read a decision letter</a><a href="/veteran-benefits/">State veteran benefits</a></div>
 </div></section>
 ${cta('If you already have a decision, upload the letter and see what VA granted, denied, and why, including the diagnostic code and percentage.')}
+<section class="sec alt"><div class="wrap narrow"><div data-newsletter="full"></div></div></section>
 </main>
 ${footer()}`;
 }
@@ -389,6 +393,7 @@ function updateSitemap() {
   const existing = [
     '/',
     '/get',
+    '/cheat-sheet/',
     '/tools/',
     '/tools/symptom-logs.html',
     '/tools/va-forms.html',
@@ -413,6 +418,8 @@ function updateSitemap() {
     '/guides/higher-level-review-vs-supplemental-claim.html',
     '/guides/va-claim-denied-no-nexus.html',
     '/quick-va-links.html',
+    '/blog/',
+    '/blog/what-changed-for-veterans-on-january-1-2027/',
     '/veteran-benefits/',
     '/va-ratings/',
   ];
@@ -421,9 +428,15 @@ function updateSitemap() {
     ...STATES.map((state) => `/veteran-benefits/${slugifyState(state)}/`),
     ...CONDITIONS.map((item) => `/va-ratings/${item.slug}/`),
   ];
+  const seen = new Set();
+  const unique = urls.filter((path) => {
+    if (seen.has(path)) return false;
+    seen.add(path);
+    return true;
+  });
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((path) => `  <url><loc>${SITE}${path}</loc></url>`).join('\n')}
+${unique.map((path) => `  <url><loc>${SITE}${path}</loc></url>`).join('\n')}
 </urlset>
 `;
   writeFileSync(join(ROOT, 'sitemap.xml'), xml);
@@ -432,10 +445,10 @@ ${urls.map((path) => `  <url><loc>${SITE}${path}</loc></url>`).join('\n')}
 function patchSharedChrome() {
   const menuPath = join(ROOT, 'assets/menu.js');
   let menu = readFileSync(menuPath, 'utf8');
-  if (!menu.includes('/veteran-benefits/')) {
+  if (!menu.includes('/cheat-sheet/')) {
     menu = menu.replace(
-      '["Free tools","/tools/",""]',
-      '["Free tools","/tools/",""],["State benefits","/veteran-benefits/",""],["VA ratings","/va-ratings/",""]',
+      '["VA ratings","/va-ratings/",""]',
+      '["VA ratings","/va-ratings/",""],["Cheat sheet","/cheat-sheet/",""]',
     );
     writeFileSync(menuPath, menu);
   }
