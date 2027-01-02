@@ -1,5 +1,5 @@
 (function(){
-  var LINKS=[["How it works","/#how",""],["Features","/#features",""],["Guides","/guides/",""],["Free tools","/tools/",""],["For offices","/#offices",""],["How-to videos","/how-to.html","hl"],["Paid features","/paid-features.html",""],["FAQ","/#faq",""],["Support","/support.html",""]];
+  var LINKS=[["How it works","/#how",""],["Features","/#features",""],["Guides","/guides/",""],["Free tools","/tools/",""],["State benefits","/veteran-benefits/",""],["VA ratings","/va-ratings/",""],["For offices","/#offices",""],["How-to videos","/how-to.html","hl"],["Paid features","/paid-features.html",""],["FAQ","/#faq",""],["Support","/support.html",""]];
   LINKS.splice(4,0,["Quick VA Links","/quick-va-links.html",""]);
   function init(){
     var hosts=document.querySelectorAll('[data-menu-host]');
